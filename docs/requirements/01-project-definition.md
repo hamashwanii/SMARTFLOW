@@ -36,7 +36,7 @@ These are candidate viewpoints, not evidence that any person has been interviewe
 
 - **Usefulness:** A browser simulation can make queue, waiting and fairness trade-offs visible for teaching, subject to confirmation with students and lecturer.
 - **Schedule and technology:** The current site already demonstrates the central controls and displays, but the team must confirm access to its source, remaining work and course deadline before committing to implementation estimates.
-- **Integration:** The stated scope needs a browser and no physical systems; repository and Scrumboard access still need team setup.
+- **Integration:** The stated scope needs a browser and no physical systems; the GitHub repository and draft Scrumboard exist, while teammate access still needs setup.
 
 ## Evidence
 
