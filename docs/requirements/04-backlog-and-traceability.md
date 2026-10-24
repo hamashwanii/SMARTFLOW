@@ -1,6 +1,6 @@
 # SMARTFLOW backlog and traceability
 
-This is a **proposed** Product Owner order. The team must challenge the priorities and estimates and record its agreed version. Seven of 13 requirements are Must (54%), below the worksheet's roughly 60% warning. Points are provisional relative effort, not elapsed time. Copy these rows into the team's Scrumboard in the listed order; this file is not proof that a live board has been updated.
+This is a **proposed** Product Owner order. The team must challenge the priorities and estimates and record its agreed version. Seven of 13 requirements are Must (54%), below the worksheet's roughly 60% warning. Points are provisional relative effort, not elapsed time. The 13 draft cards are on the [SMARTFLOW Scrumboard](https://github.com/users/hamashwanii/projects/2) in the listed order; the team must update them after agreement.
 
 | Order | ID | Item | Type | MoSCoW | Points | Source |
 | --- | --- | --- | --- | --- | --- | --- |
