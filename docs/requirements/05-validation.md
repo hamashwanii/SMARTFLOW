@@ -28,6 +28,6 @@ Swap this requirements folder with another team. Ask them to write at least five
 
 - [ ] Record a real interview and another-team role-play in `02-elicitation.md`.
 - [ ] Confirm or revise stakeholder needs, priorities and points with the Product Owner and team.
-- [ ] Put the ordered backlog on the team's Scrumboard.
+- [x] Put the proposed ordered backlog on the [SMARTFLOW Scrumboard](https://github.com/users/hamashwanii/projects/2); revise it after team agreement.
 - [ ] Collect at least five independent peer comments above.
 - [ ] Resolve findings, update traceability, commit and push the revision.
