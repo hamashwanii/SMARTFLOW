@@ -1,0 +1,14 @@
+Order,ID,Item,Type,Priority,Estimate points,Source
+1,US-01,Run control,Functional,Must,2,Student viewpoint and prototype
+2,US-03,Manual traffic,Functional,Must,3,Student viewpoint and prototype
+3,US-04,Adaptive road selection,Functional,Must,5,Observer viewpoint and prototype
+4,US-05,Safe transition,Functional,Must,5,Domain reviewer viewpoint and prototype explanation
+5,US-06,Fixed-cycle model,Functional,Must,3,Student viewpoint and prototype
+6,US-07,Comparable outcomes,Functional,Must,5,Lecturer viewpoint and prototype
+7,NFR-02,Keyboard access and names,Non-functional product,Must,3,Student and lecturer viewpoints
+8,US-08,Live measures and explanation,Functional,Should,5,Observer viewpoint and prototype
+9,US-02,Demand and speed,Functional,Should,2,Student viewpoint and prototype
+10,NFR-03,Nonnegative counters,Non-functional product,Should,3,Tester viewpoint
+11,NFR-01,Control response time,Non-functional product,Should,3,Student viewpoint
+12,NFR-04,Change traceability,Non-functional organizational,Should,2,Worksheet
+13,NFR-05,Educational-use statement,Non-functional external,Should,1,Observer viewpoint and prototype
