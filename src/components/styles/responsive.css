@@ -1,0 +1,106 @@
+/* Breakpoints: 1180 px (tablet), 900 px (stack), 600 px (phone). Tokens live in src/index.css. */
+
+/* ── Responsive ──────────────────────────────────── */
+
+@media (max-width: 1180px) {
+  .kpis__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 14px;
+  }
+
+  .kpi:nth-child(5) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .comparison__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .how__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .how__col:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding: 16px 16px 32px;
+  }
+
+  .hero,
+  .hero--split .side,
+  .charts,
+  .how__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --gap: 14px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .map-card {
+    padding: 10px;
+  }
+
+  .header__controls {
+    width: 100%;
+  }
+
+  .clock {
+    margin-right: auto;
+  }
+
+  .clock__label {
+    display: none;
+  }
+
+  .map-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .legend__note {
+    margin-left: 0;
+  }
+
+  .kpis__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kpi,
+  .kpi:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .kpi:nth-child(even) {
+    padding-left: 14px;
+    border-left: 1px solid var(--line);
+  }
+
+  .phase__state {
+    font-size: 19px;
+  }
+
+  .comparison__headline {
+    font-size: 16px;
+  }
+
+  .comparison__grid,
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

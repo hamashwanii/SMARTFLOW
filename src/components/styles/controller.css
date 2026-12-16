@@ -1,0 +1,202 @@
+/* Controller panel and controls card. Tokens live in src/index.css. */
+
+/* ── Controller panel ────────────────────────────── */
+
+.phase {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.phase__state {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.phase__detail {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.why {
+  margin: 18px 0 16px;
+  padding: 12px 14px;
+  border-radius: var(--r-m);
+  background: var(--sunk);
+}
+
+.why__title {
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.why__text {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.approach-table tr.is-active > * {
+  background: var(--accent-soft);
+}
+
+.approach-table tr.is-active > :first-child {
+  box-shadow: -4px 0 0 var(--accent-soft);
+}
+
+.approach-table tr.is-active > :last-child {
+  box-shadow: 4px 0 0 var(--accent-soft);
+}
+
+.road-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.approach-table th,
+.approach-table td {
+  padding-left: 7px;
+  padding-right: 7px;
+}
+
+.road-cell .road-letter {
+  margin-right: 0;
+}
+
+.log-table td:last-child {
+  width: 40%;
+}
+
+.score {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.score__value {
+  min-width: 2.2em;
+  text-align: right;
+}
+
+.score__track {
+  width: 44px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--sunk);
+  overflow: hidden;
+}
+
+.score__bar {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+/* ── Controls ────────────────────────────────────── */
+
+.controls .field + .field,
+.controls .field + .demo {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.field__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.field__label--row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.field__hint {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.slider {
+  width: 100%;
+  margin: 4px 0;
+  accent-color: var(--accent);
+}
+
+.manual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.manual__item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+}
+
+.manual__road {
+  font-weight: 500;
+}
+
+.manual__actions {
+  display: flex;
+  gap: 6px;
+}
+
+.manual__actions .btn {
+  flex: 1;
+  min-width: 0;
+}
+
+.demo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.demo__title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.demo--active {
+  display: block;
+}
+
+.demo--active .demo__title {
+  font-size: 15px;
+}
+
+.demo__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.demo__step {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.demo__detail {
+  margin: 2px 0 10px;
+  color: var(--ink-2);
+}
