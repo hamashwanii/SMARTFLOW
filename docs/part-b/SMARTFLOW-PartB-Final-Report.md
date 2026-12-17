@@ -51,6 +51,18 @@ Empty approaches score zero and are excluded from the adaptive candidate set. Th
 
 `CODING_STANDARD.md` records the project's TypeScript and React conventions, component organization, naming, typing and testing practices. The implementation uses typed domain unions for controller mode, traffic level, signal state and approach state; keeps signal constants and scoring weights in configuration; and uses Vitest for deterministic model checks. The standard is a project-level guide, not an independently measured maintainability result.
 
+### 3.4 Interface and rendering
+
+The page is assembled in `src/App.tsx`. Reusable components under `src/components/` provide the approach table, controller settings, start/pause/reset operations, traffic-level and speed controls, charts, comparison panel, decision log and explanation of the scoring formula. `src/render/` contains drawing helpers for the background, frame, labels, palette, signals and vehicles. This boundary lets the browser canvas show the moving junction while ordinary React controls and cards present settings and measures.
+
+The Part A criteria distinguish controls that select a setting from behavior that must result when the simulation runs. For that reason, the report does not treat a visible speed or traffic-level button as proof that simulated time or arrival rate changes. Those settings have a plausible source path, but the controlled browser comparisons in the story crosswalk remain outstanding. The same distinction applies to charts and summary measures: components and history data exist, while screenshots proving live updates and reset behavior are still needed.
+
+### 3.5 Inputs and limits
+
+Vehicles can arrive from the simulation's traffic generator or from manual controls. `Simulation` gives paired engines corresponding vehicle specifications. `Engine` represents vehicles on lanes, updates motion and waits, measures approach demand, and changes signal state. Clearing a road removes vehicles still waiting on that approach and records removals; it does not erase the generated count. Reset reconstructs the run state and history. These rules support comparison and metric accounting, but they do not model the full complexity of a real road network.
+
+The model uses configured vehicle and signal parameters. The project does not read roadside detectors, use actual signal hardware, or claim a field-validated traffic model. Density is an ordinal value derived from vehicles counted in the queue. Its contribution therefore restates part of the queue signal in another form; empirical calibration or an independent detector would be needed to justify a different scale or interpret density as a separate measurement.
+
 ## 4. Architecture and UML
 
 The system follows a browser UI, state hook, simulation coordination, controller/model and rendering arrangement. `Simulation` composes two `Engine` instances and shared vehicle inputs. Each `Engine` maintains one set of road measurements and signals. The UI reads the model and displays current state; the render layer draws the spatial view.
@@ -69,9 +81,23 @@ These are bounded examples from a small codebase; they do not establish that eve
 
 The component boundaries also separate geometric path calculations in `src/sim/geometry.ts` from drawing helpers in `src/render/`, which reduces coupling between path rules and visual styling.
 
+### 4.1 Module responsibilities and data flow
+
+The presentation layer sends user choices to the state hook. The hook maintains the in-memory simulation and advances it when the run is active. The coordinator handles run-level operations and shared inputs; each controller then advances its own junction state. Measurement values flow to the road cards, decision explanation, KPIs and comparison history. The canvas renderer reads vehicle and signal state to draw the intersection. This path permits tests to instantiate `Engine` or `Simulation` without mounting the complete React page.
+
+The source uses a parameterized `Engine` with a `mode`, rather than a common controller interface implemented by two subclasses. Adaptive and fixed instances share movement, measurement and signal phase behavior, but the selection rule differs by mode. That design keeps the two runs comparable and limits duplication. It also means an `Engine` remains a relatively broad unit: it has motion, measurement, signal and statistics responsibilities. Splitting those concerns could make future changes more local, but the current report does not propose a wider refactor as part of the density fix.
+
+### 4.2 Signal transition and controller behavior
+
+Adaptive mode first filters out approaches without demand. If none remain, the engine goes idle and displays all red. When a decision is required, the 90-second fairness guard is checked before ordinary priority selection. It excludes the road just served and ranks eligible starving roads by red time. If no road meets the guard, a sole demanded road can be served directly; otherwise the controller ranks eligible approaches by score and uses the configured order to break ties. This is how the implementation avoids giving green to an empty road and how the fairness rule can overtake the ordinary score.
+
+The ending conditions for adaptive green use a minimum green duration, a planned duration based on the longest lane queue, a maximum-green bound, and the presence of competing demand. Fixed-cycle green duration comes from the configured fixed-green setting and its validation limits. Both modes transition through yellow and all-red clearance before the next selection. Automated tests check fixed rotation and phase invariants; manual captures of Adam's latest density decision remain outstanding.
+
 ## 5. User-story implementation status
 
 The Part A stories below are assessed against their stated acceptance criteria, not merely by whether a related control exists. “Done” means direct acceptance evidence exists for the core criterion; “Partly done” means source/tests or partial evidence exist but one or more acceptance conditions remain unverified. A full criterion-by-criterion table and manual evidence references are in `adam-partb-handoff.md`.
+
+The crosswalk uses three evidence sources: the exact story and criterion text in the submitted Part A DOCX; source and automated tests in the checked repository; and browser evidence actually present in PR #9. A source method establishes that behavior is implemented in code but cannot establish that a person can operate it correctly in the interface. A screenshot can establish the visible state it captures but cannot prove long-run stability, all traffic settings or unshown controller decisions. The statuses therefore distinguish implementation from verified acceptance.
 
 | Story | Part A requirement | Status | Current evidence or remaining check |
 |---|---|---|---|
@@ -128,6 +154,18 @@ The complete cases, including inputs, steps and expected/actual outcomes, are in
 
 No current-code browser automation or fresh screenshots were possible in this environment: no Playwright package/driver was installed, and the computer-use browser host reported unavailable. The manual procedures remain explicit and no outcomes are fabricated. Adam should run BB-01, BB-03 and BB-04 against the local PR #13 branch; preserve BB-02 as historical inconclusive evidence unless a new controlled execution is separately recorded.
 
+### 6.3 Regression strategy and reproducibility
+
+The test suite is run with Vitest from the repository root. `engine.test.ts` exercises model invariants, movement and controller choices; `fixedGreen.test.ts` covers timing validation; `geometry.test.ts` checks path calculations; `reset.qa.test.ts` checks reset behavior; `smoke.test.ts` checks integration-level construction; and Adam's `simulation.test.ts` checks the coordinator boundary assigned to Ibrahim. The test files include deterministic cases and longer simulated runs. The source package includes the test files alongside the implementation so that reviewers can rerun the suite.
+
+After adding Ahmad's requested selection test, the combined workspace passed 106 cases across six files. An isolated PR #13 path passed 100 cases across five files with the separate `simulation.test.ts` excluded. The focus engine run passed 36 cases. The commands, durations and build summary are copied into `evidence/adam-checks-2026-12-17.txt`. That record identifies the date and branch, and expressly labels its results as local rather than GitHub CI. The PR API reported zero check runs on Adam's two heads; reviewers should therefore rerun checks against the exact current commits before merging.
+
+### 6.4 Remaining manual evidence protocol
+
+For each browser case, Adam should record the actual commit, browser/version, viewport, selected mode and traffic level, all input counts, the displayed approach scores and the decision reason. The record should say whether values were read while paused or after simulated time advanced. A screenshot should include the relevant controls, road cards and decision log; it should not be cropped in a way that hides the scenario inputs. If the actual result differs from the expected result, record the failure or inconclusive outcome and preserve the screenshot rather than adjusting the expectation after the fact.
+
+For BB-03, read the four scores before starting: with no elapsed time, queued-only score contributions should be 19.5, 27, 58.5 and 102 for North, East, South and West. At the first adaptive decision, West should be selected as the top-scoring approach. If the screen exposes additional time-dependent terms, capture them separately and calculate the full score using the displayed formula. For BB-04, the key observation is not merely that East eventually receives green: at the decision where its wait reaches the threshold, the log must identify the starvation guard, while the ordinary competing score is higher. That distinction is why the earlier BB-02 run remains inconclusive.
+
 ## 7. Defect and review register
 
 | ID | Finding | Status and evidence |
@@ -137,6 +175,14 @@ No current-code browser automation or fresh screenshots were possible in this en
 | REV-09-01 | PR #9 removes the existing AI-use disclosure and retains a stale story-numbering statement. | Mohammed's current review requests changes; restore disclosure and update traceability. |
 
 The review findings are not represented as GitHub issues; only DEF-AD-01 is a local defect-register identifier. Do not create a completed review record until a person submits the review.
+
+### 7.1 Review and change-control notes
+
+PR #13 began with the density gap identified by comparing `Engine.measure()` to US-12 AC1. The implementation change is limited to the score weight, tier mapping, displayed formula and related tests. Ahmad's review then asked for evidence that the term can change selection. The new controlled two-road test supplies that behavior-level check while keeping the original boundary tests. This sequence makes the requirement, defect, source change, test and review request traceable.
+
+PR #14 records Adam's test and documentation work separately from the scoring implementation. It is stacked on PR #13 so reviewers see the same scoring context. Its current changed-file list includes report and testing material plus `simulation.test.ts`; GitHub comparison confirms it does not duplicate the four scoring files. If #13 merges, the existing #14 should be retargeted to `main`, then its changed-file list should be rechecked before merge.
+
+The peer-review reports also note defects or stale statements in other members' open work without editing their branches. Adam's role is to inspect and submit his own reviews, not to overwrite Darkhan's code or claim his tests. The human review actions are intentionally left pending until the appropriate account owner submits them.
 
 ## 8. GitHub collaboration and team contribution
 
