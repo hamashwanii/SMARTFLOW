@@ -17,7 +17,7 @@ This is a working Part B section based on the submitted Part A report `SMARTFLOW
 | US-09 | Clear one approach | Done | PR #9 before/after evidence shows North cleared while East remains at four vehicles. |
 | US-10 | View the intersection | Done | PR #9 green, amber and all-red captures show all four approaches and the signal sequence updating. |
 | US-11 | View road conditions | Done | PR #9 before/after captures show queue and density values changing for the cleared approach while East remains populated. |
-| US-12 | Score approach demand | Partly done | Before this local change density was displayed but not included in the score. The current feature branch adds a weighted tier and boundary tests; run BB-03 manually and merge/review PR #1 before marking complete. |
+| US-12 | Score approach demand | Partly done | PR #13 now adds the weighted density tier and boundary tests, including a two-road decision test requested in review. The code is pushed, but PR #13 remains open and BB-03 has not been run in the UI. |
 | US-13 | Apply fairness | Partly done | The 90-second starvation guard and lower-score automated regression test pass. Adam's manual run BB-02 remains inconclusive; run BB-04 and record the guard reason. |
 | US-14 | Run fixed cycle | Done | Automated controller tests verify A–B–C–D rotation and configured green duration; PR #9 also captures fixed-cycle green/amber/all-red behavior. |
 | US-15 | Compare controllers | Partly done | Paired simulation code and tests show shared vehicle inputs. Capture both result panels and confirm the displayed comparison uses the same arrival stream. |
@@ -42,7 +42,7 @@ The current code is a browser-only educational simulation. It has no physical tr
 
 ## Defect record
 
-**Local record DEF-AD-01 — Density omitted from adaptive score.** Part A US-12 AC1 requires density among the four-approach score inputs. The implementation derived and displayed density categories, but `Engine.measure()` did not use density in `st.score`. This handoff's scoring branch adds the configurable ordinal term and tests each density boundary plus empty demand. Status: fixed locally, checks passing after final rerun, PR #1 pending reviewer and merge. This is a local report identifier, not a GitHub issue number.
+**Local record DEF-AD-01 — Density omitted from adaptive score.** Part A US-12 AC1 requires density among the four-approach score inputs. The previous implementation derived and displayed density categories, but `Engine.measure()` did not use density in `st.score`. PR #13 adds the configurable ordinal term, category-boundary cases, empty-demand behavior and a decision-selection regression. The change is pushed; teammate review and merge remain pending. This is a local report identifier, not a GitHub issue number.
 
 ## Test evidence
 
@@ -50,21 +50,21 @@ The exact combined working-tree results are recorded in `evidence/adam-checks-20
 
 ## GitHub collaboration snapshot
 
-The public repository API was checked on 17 December 2026. PR #4 and #5 are merged; #12 is also merged. PR #8, #9, #10 and #11 are open; #1 is open; #6 and #7 were closed without merging. The authored branch/PR list observed is:
+The public repository API and authenticated review history were checked on 17 December 2026. PR #4, #5 and #12 are merged. PR #8, #9, #10, #11, #13, #14 and #15 are open; #1 is open; #6 and #7 are closed without merging. PR #13's current head is `b5cefb4` (the density-selection regression); PR #14 remains based on `feature/adam-density-scoring`. PR #13 has no reported GitHub check runs; PR #14 has no reported GitHub check runs. Local checks are recorded separately and are not CI results.
 
 | Team member / GitHub identity | Merged PRs | Submitted reviews on distinct PRs | Test contribution evidenced in PR history | Remaining minimums (2 merged PRs, 2 reviews, 5 tests per person) |
 |---|---|---|---|---|
-| Mohammed Hiwa / `hamashwanii` | #4, #5 (2) | #8, #9, #10 (3) | PR #5 records eight fixed-green test cases. | The repository history satisfies the stated minimums. |
-| Adam Daham / `adamD001-tech` | None merged; scoring PR #13 and testing/documentation PR #14 are open | None found | PR #13 contains nine density-category cases; PR #14 adds six `Simulation` cases. Both contributions are published and await teammate review. | Needs two merged PRs and two submitted reviews. The test work needs teammate review and PR merge for repository evidence. |
-| Darkhan Tahseen / `derxaninanc-sketch` | None found; #6 and #7 closed unmerged | #4, #5 (2) | Open PR #9 adds 12 road/controller acceptance test cases. | Needs two merged PRs; the open tests must merge to count as merged contribution. |
-| Ibrahim Farhad / `ibrahim-farhad-ali` (profile name `jxdoon`) | None found; #10 and #11 open | #5, #9, #12 (3) | Open PR #10 includes 20 simulation test cases; #11 includes those same tests plus eight frame-delta cases. Do not double-count overlapping tests. | Needs two merged PRs. The Part A schedule and Adam's confirmation identify Ibrahim as the `Simulation` owner. |
-| Ahmad Azad / `ahmedazad06` | #12 (1) | None found | Merged PR #12 adds two reset tests. | Needs one more merged PR, two reviews, and at least three more attributable tests. |
+| Mohammed Hiwa / `hamashwanii` | #4, #5 (2) | #8, #9, #10 (3) | PR #5 contains eight fixed-green test cases. | Meets the listed minimums in the observed history. |
+| Adam Daham / `adamD001-tech` | None merged; PRs #13 and #14 are open | None found (0) | PR #13 has ten density-scoring cases including the new selection case; PR #14 has six `Simulation` cases. Both are open. | Needs two merged PRs and two submitted reviews; teammate reviews and merges are also pending. |
+| Darkhan Tahseen / `derxaninanc-sketch` | None found; #6 and #7 closed unmerged | #4, #5 (2) | Open PR #9 contains 12 road/controller acceptance cases. | Needs two merged PRs; #9 is open. |
+| Ibrahim Farhad / `ibrahim-farhad-ali` (profile name `jxdoon`) | None found; #10 and #11 are open | #5, #9, #12 (3) | Open PR #10 contains 20 simulation cases; #11 reuses those cases and adds eight frame-delta cases. Do not double-count the reused cases. | Needs two merged PRs. Part A/team confirmation identifies Ibrahim as the `Simulation` owner. |
+| Ahmad Azad / `ahmedazad06` | #12 (1); PR #15 is open | #11, #13 (2) | Merged PR #12 has two reset cases; open PR #15 adds six metrics cases. | Needs one more merged PR. Five or more tests are identifiable if #15 is accepted; only two are in merged PRs today. |
 
-The merged PR minimum is currently 3 of 10 team-wide. Nine review submissions appear on six distinct PRs, leaving at least one more to reach the team-wide 10; Adam and Ahmad each still need two reviews. Individual unit-test credit should be checked with the lecturer because imported tests and open PR tests do not establish individual contribution by themselves. The whole local suite's size is not proof of how many tests each member authored.
+The merged PR minimum is currently 3 of 10 team-wide. Eleven review events appear across eight PRs, representing ten distinct reviewer/PR pairs. Mohammed has three, Darkhan two, Ibrahim three, Ahmad two and Adam none; therefore the team-wide ten-review minimum is met, while Adam still needs two personal reviews. Test counts below describe test cases visible in attributable PR diffs, not lecturer-confirmed authorship. Open-PR tests remain subject to review and merge. The local suite total is not proof of individual contribution.
 
 ## Review comments Adam should submit personally
 
-These are review drafts only; no review has been submitted by Adam.
+These are review drafts only; Adam has not submitted either review. Live review status: PR #8 has a `COMMENTED` review from Mohammed asking for the 17-story numbering decision, distinct SOLID examples, and a partly-implemented US-12 status before approval. PR #9 has a `CHANGES_REQUESTED` review from Mohammed and a `COMMENTED` review from Ibrahim. See `adam-peer-review-reports.md` for a separate assessment of each actual diff and review position.
 
 ### PR #8 — Architecture and story crosswalk
 
@@ -78,7 +78,7 @@ The crosswalk otherwise matches the 17 story titles in the supplied Part A repor
 
 Suggested comment on the “Required verification before merge” list:
 
-> PR #4 is now merged and this PR now targets `main`. Could you update this checklist to record the actual base/merge state and remove the stale instruction to merge #4 and then retarget? Please also capture the exact `npm test` output for this head alongside the stated 100/100 total so the run is reproducible from the evidence file.
+> PR #4 is merged and this PR targets `main`. Please update the checklist to record the actual base and merge state. The current review reports 90/90 tests on its then-current head; retain the exact run output with that commit so the result is reproducible.
 
 The five supplied browser screenshots were inspected: the three D01 images show green, amber and all-red states; the D02 before/after images show North cleared and East retained. These support the described scenarios. Adam must submit any review after checking the complete files and decide whether the evidence is sufficient for the course rubric.
 
@@ -90,12 +90,12 @@ The five supplied browser screenshots were inspected: the three D01 images show 
 
 ## Human action checklist
 
-- Adam: verify BB-03 scores against the updated local app; execute BB-04 and capture the wait, competing scores, selected approach and starvation reason; save screenshots with date and tested commit.
+- Adam: re-run BB-01 against the current density code; execute BB-03 and BB-04 in a browser; record actual values, reason, screenshot, date and tested commit. BB-03/04 have exact procedures in `adam-black-box-tests.md` and have not been executed.
 - Adam: personally submit written reviews for PR #8 and PR #9 after checking each diff; use the review drafts above as a starting point, not as a substitute for his judgment.
-- Mohammed: review the density contribution and 1.5-per-tier calibration in Adam PR #1.
-- Ibrahim: review the test/documentation contribution in Adam PR #2 and confirm the `Simulation` ownership boundary. Adam has confirmed from Part A/team assignment that Ibrahim owns `Simulation`.
-- Darkhan: complete his two required merged PRs; PR #8 and #9 remain open at this snapshot.
-- Ibrahim: merge two of his own PRs after review; #10 and #11 remain open at this snapshot.
-- Ahmad: complete one more merged PR, two reviews and three additional attributable unit tests.
+- Mohammed: review the density contribution and 1.5-per-tier calibration in Adam PR #13. Ahmad's review requested a two-road choice test; commit `b5cefb4` adds that case, and the local focused engine suite passed 36 tests.
+- Ibrahim: review the test/documentation contribution in Adam PR #14. Adam confirmed from the Part A/team assignment that Ibrahim owns `Simulation`.
+- Darkhan: obtain two merged PRs. PR #8 needs the nullable UML types, current PR #4/numbering statements and the requested distinct SOLID examples; PR #9 needs the AI disclosure and requirements note restored before the requested changes can close.
+- Ibrahim: obtain two merged PRs; #10 and #11 are both open. Address their reviewer feedback and avoid counting their overlapping 20 cases twice.
+- Ahmad: obtain one additional merged PR. His two reviews are recorded; PR #15 contains six metrics-test cases and awaits Ibrahim's review. Three additional attributable cases are needed if only merged tests count.
 - Team: reconcile the seven non-functional requirements with measured evidence, add authentic defect/meeting/review records, and complete the final presentation/report after required PR merges.
 - Adam: include the submitted Part A DOCX in the final submission package or provide the lecturer's requested citation; this workspace has the source report outside the repository.

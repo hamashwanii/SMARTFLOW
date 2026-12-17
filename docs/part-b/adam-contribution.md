@@ -20,7 +20,7 @@ These are modest examples in a small educational application, not a claim that e
 
 ## Proposed pull requests
 
-### PR 1 — Add density to adaptive priority scoring
+### PR #13 — Add density to adaptive priority scoring
 
 **Title:** Include traffic density in adaptive priority scoring
 
@@ -28,11 +28,13 @@ These are modest examples in a small educational application, not a claim that e
 
 **Files:** `src/sim/config.ts`, `src/sim/engine.ts`, `src/sim/engine.test.ts`, `src/components/HowItWorks.tsx`.
 
-**Verification in this checkout:** the isolated scoring branch passed `npm.cmd test` with 5 test files and 99 tests. The combined working tree passed 6 files and 105 tests, lint was clean, and the production build passed. Transcript: `docs/part-b/evidence/adam-checks-2026-12-17.txt` records the combined run.
+**Reviewer feedback and response:** Ahmad asked for a two-road case showing the density term can change the selected approach. Commit `b5cefb4` adds a decision-boundary case: without the density term A's ordinary score is 24.39 versus B's 24; with density A is 25.89 and B is 27, so the controller selects B. This is a controlled decision-state test; the parameterized tests separately verify measured density categories and scores. The focused engine suite passed 36/36 after the change. The full combined suite and build are rerun in the current handoff evidence.
+
+**Current GitHub state:** open PR #13, base `main`, current head `b5cefb4`, reviewer requested `hamashwanii`. Ahmad's `COMMENTED` review requests the decision-selection regression; no CI check runs were reported at the latest status query. The new commit is pushed; no review reply has been posted.
 
 **Reviewer:** Mohammed Hiwa (hamashwanii), with Ibrahim asked to comment on the `Simulation`/controller boundary where relevant.
 
-### PR 2 — Document black-box and automated test contribution
+### PR #14 — Document black-box and automated test contribution
 
 **Title:** Record Adam's black-box tests and Part B contribution
 
@@ -40,6 +42,6 @@ These are modest examples in a small educational application, not a claim that e
 
 **Files:** `README.md`, `CODING_STANDARD.md`, `DESIGN.md`, `docs/requirements/README.md`, `docs/part-b/adam-black-box-tests.md`, `docs/part-b/adam-contribution.md`, `docs/part-b/adam-partb-handoff.md`, `docs/part-b/adam-architecture-diagrams.md`, `docs/part-b/adam-pr-descriptions.md`, `docs/part-b/evidence/adam-checks-2026-12-17.txt`, `src/sim/simulation.test.ts`.
 
-**Verification in this checkout:** the same full-suite, lint and build commands passed. This includes the fixed-green clamp cases and the `RangeError` test for non-finite input in Ibrahim's `Simulation` module. Transcript: `docs/part-b/evidence/adam-checks-2026-12-17.txt`.
+**Current GitHub state:** open PR #14, base `feature/adam-density-scoring`, reviewer requested `ibrahim-farhad-ali`, with no submitted review or CI check runs at the latest query. The branch contains the merge of PR #13 head `b5cefb4`, so its comparison remains limited to the PR #14 contribution.
 
 **Reviewer:** Ibrahim Farhad (`ibrahim-farhad-ali`, profile name `jxdoon`). Review has been requested; it has not yet been submitted.

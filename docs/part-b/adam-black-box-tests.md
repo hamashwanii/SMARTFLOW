@@ -14,8 +14,8 @@ Course: CSE301 — Software Engineering and Development
 | Input | North: 10 vehicles; East: 1; South: 2; West: 0. Low traffic level. |
 | Steps | 1. Open SMARTFLOW. 2. Select Adaptive mode and Low traffic. 3. Add the listed vehicles to the named approaches. 4. Start the simulation. 5. Observe the first adaptive green and its decision explanation. |
 | Expected result | North receives green when its score is highest; West remains ineligible while empty. |
-| Actual result | PASS for the observed run. At simulation time 00:37, North (A) received green. The decision explanation showed North score 44 and East runner-up score 36. These values document that run before the density scoring change; repeat the scenario against the updated score before reusing the numeric values as current evidence. |
-| Pass/Fail | PASS — observed scenario |
+| Actual result | Historical PASS only. At simulation time 00:37, North (A) received green. The decision explanation showed North score 44 and East runner-up score 36. This run predates the density scoring change. A repeat against current PR #13 code has not been run; do not treat those numeric values as current evidence. |
+| Pass/Fail | PASS — historical observation; current-code rerun pending |
 
 ## BB-02 — Fairness and starvation prevention
 
@@ -63,4 +63,4 @@ The automated engine test `serves a starving road next even when its score is lo
 | Actual result | Not run. |
 | Pass/Fail | NOT EXECUTED — manual verification required |
 
-Screenshots are evidence to collect during Adam's manual runs; none are claimed as attached here. Preserve BB-02's inconclusive result when adding later executions.
+Screenshots are evidence to collect during Adam's manual runs; none are claimed as attached here. Run BB-01/BB-03/BB-04 on the local PR #13 checkout after starting `npm.cmd run dev`, and record the tested commit and browser. Preserve BB-02's inconclusive result when adding later executions. The browser automation host and a Playwright driver were unavailable for this work, so no new browser result or screenshot is attached.
