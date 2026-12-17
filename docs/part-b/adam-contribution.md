@@ -28,7 +28,7 @@ These are modest examples in a small educational application, not a claim that e
 
 **Files:** `src/sim/config.ts`, `src/sim/engine.ts`, `src/sim/engine.test.ts`, `src/components/HowItWorks.tsx`.
 
-**Verification in this checkout:** `npm.cmd test` — 6 test files, 105 tests passed; `npm.cmd run lint` — clean; `npm.cmd run build` — TypeScript and Vite build passed. Transcript: `docs/part-b/evidence/adam-checks-2026-12-17.txt`.
+**Verification in this checkout:** the isolated scoring branch passed `npm.cmd test` with 5 test files and 99 tests. The combined working tree passed 6 files and 105 tests, lint was clean, and the production build passed. Transcript: `docs/part-b/evidence/adam-checks-2026-12-17.txt` records the combined run.
 
 **Reviewer:** Mohammed Hiwa (hamashwanii), with Ibrahim asked to comment on the `Simulation`/controller boundary where relevant.
 
@@ -38,8 +38,8 @@ These are modest examples in a small educational application, not a claim that e
 
 **Description:** Correct BB-01 and BB-02 to reflect the provided manual observations, retain BB-02 as inconclusive, add BB-03 for density-score boundaries and BB-04 for starvation-guard verification, separate automated from manual evidence, document source-grounded architecture/SOLID examples, report status for all 17 Part A stories, and record verified GitHub collaboration status without inventing reviews or test results.
 
-**Files:** `README.md`, `CODING_STANDARD.md`, `DESIGN.md`, `docs/requirements/README.md`, `docs/part-b/adam-black-box-tests.md`, `docs/part-b/adam-contribution.md`, `docs/part-b/adam-partb-handoff.md`, `docs/part-b/adam-architecture-diagrams.md`, `docs/part-b/adam-pr-descriptions.md`, `src/sim/simulation.test.ts`.
+**Files:** `README.md`, `CODING_STANDARD.md`, `DESIGN.md`, `docs/requirements/README.md`, `docs/part-b/adam-black-box-tests.md`, `docs/part-b/adam-contribution.md`, `docs/part-b/adam-partb-handoff.md`, `docs/part-b/adam-architecture-diagrams.md`, `docs/part-b/adam-pr-descriptions.md`, `docs/part-b/evidence/adam-checks-2026-12-17.txt`, `src/sim/simulation.test.ts`.
 
 **Verification in this checkout:** the same full-suite, lint and build commands passed. This includes the fixed-green clamp cases and the `RangeError` test for non-finite input in Ibrahim's `Simulation` module. Transcript: `docs/part-b/evidence/adam-checks-2026-12-17.txt`.
 
-**Reviewer:** Darkhan Tahseen or Ahmad Azad for the test documentation, and a teammate familiar with `Simulation` for the test that touches Ibrahim's module. No teammate review is claimed until one is actually submitted.
+**Reviewer:** Ibrahim Farhad (`ibrahim-farhad-ali`, profile name `jxdoon`). Review has been requested; it has not yet been submitted.
