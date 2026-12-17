@@ -11,3 +11,7 @@ Keep feature work on feature/<short-name> branches. Use clear commit messages be
 ## Verification
 
 Run npm test, npm run lint and npm run build before merging. If a check cannot run, state the blocker rather than marking it passed. Never commit node_modules, credentials or generated build output.
+
+## Simulation tests
+
+Add focused tests with each simulation rule change. Use parameterized cases for boundary values and equivalence classes, and include invalid-input tests where the public API rejects invalid values. Preserve coverage for empty demand, fixed-cycle timing, reset behavior and non-conflicting signal phases when changing controller code. Test expected state changes and error behavior rather than implementation-only details.

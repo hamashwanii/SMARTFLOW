@@ -1,5 +1,13 @@
 # SmartFlow: design contract
 
+## Current implementation map
+
+The running project is a browser-only React and TypeScript simulation. `src/state/useSimulation.ts` owns the page's `Simulation` instance and animation loop. `src/sim/simulation.ts` coordinates paired adaptive and fixed `Engine` instances, shared arrivals and run history. `src/sim/engine.ts` owns vehicle movement, approach measurements and signal control. `src/render/` draws the four-way junction and vehicles on a 2D canvas; React components render controls, road conditions, metrics, charts and decision explanations.
+
+The adaptive score uses queue size, approaching vehicles, an ordinal density tier, oldest stopped wait and red time. Density is calculated from queue count, so it is a correlated input. Its current 1.5-point-per-tier weight is a proposed bounded calibration that still needs scenario-based review. The 90-second starvation guard remains a separate rule. The fixed controller rotates through approaches with its configured green interval. Neither controller connects to physical signal equipment or live road sensors.
+
+The design contract below describes the interface direction and constraints. It does not by itself prove that every visual or accessibility requirement has passed acceptance testing.
+
 **Audience:** a university teacher grading a traffic-engineering / software project, and the student presenting it.
 **Primary task:** watch one realistic 4-way junction and *see*, with live numbers, why an adaptive signal beats a fixed-time signal.
 **Default page in this category:** a dark "AI dashboard" with neon teal, glowing cards and a fake-looking cartoon map (the version we are replacing).

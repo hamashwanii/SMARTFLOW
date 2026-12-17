@@ -37,8 +37,11 @@ The application source was imported from [smartflow-ukhh](https://github.com/ham
 - `src/state/`: UI state and animation loop
 - `src/sim/`: simulation, controllers and automated tests
 - `src/render/`: canvas rendering
+- `Simulation` in `src/sim/simulation.ts` coordinates adaptive and fixed `Engine` instances and sends each the same generated vehicle specifications.
+- `Engine` in `src/sim/engine.ts` updates movement, approach measurements, priority scores and signal phases. The adaptive score includes queue, approaching vehicles, density tier, oldest wait and red time; the 90-second starvation guard is a separate rule.
 - [Existing requirements](docs/requirements/README.md)
 - [Coding standard](CODING_STANDARD.md)
+- [Adam's Part B status and handoff](docs/part-b/adam-partb-handoff.md)
 
 The simulator uses generated arrivals and does not operate physical traffic equipment. Existing requirements documents use an older story numbering scheme; reconcile it with the final Part A report before claiming traceability.
 
