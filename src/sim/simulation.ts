@@ -55,6 +55,9 @@ export class Simulation {
     return this.fixed.fixedGreen
   }
   set fixedGreen(seconds: number) {
+    if (!Number.isFinite(seconds)) {
+      throw new RangeError('Fixed-cycle green duration must be a finite number')
+    }
     const v = Math.round(Math.min(CONFIG.maxGreen, Math.max(10, seconds)))
     this.fixed.fixedGreen = v
     this.adaptive.fixedGreen = v
@@ -186,3 +189,4 @@ export class Simulation {
     }
   }
 }
+
