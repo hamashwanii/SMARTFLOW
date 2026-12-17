@@ -49,3 +49,13 @@ The application source was imported from [smartflow-ukhh](https://github.com/ham
 The simulator uses generated arrivals and does not operate physical traffic equipment. The older requirements folder has a separate eight-story legacy set. Use the submitted Part A report's 17 stories for final traceability; the detailed status is in the Part B handoff.
 
 Team members must review the changes, run the checks and explain the submitted work.
+
+## Project requirements
+
+- [Project definition and scope](docs/requirements/01-project-definition.md)
+- [Elicitation plan and interview record](docs/requirements/02-elicitation.md)
+- [User stories and non-functional requirements](docs/requirements/03-requirements.md)
+- [Prioritized backlog and traceability](docs/requirements/04-backlog-and-traceability.md)
+- [Validation and peer review](docs/requirements/05-validation.md)
+- [Acceptance scenarios and open decisions](docs/requirements/06-acceptance-tests.md)
+- [P3 project plan](plan/P3-project-planning.md)
