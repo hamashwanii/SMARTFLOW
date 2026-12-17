@@ -1,4 +1,4 @@
-﻿SMARTFLOW local verification evidence
+SMARTFLOW local verification evidence
 Date: 17 December 2026
 Working branch during run: feature/adam-density-scoring
 

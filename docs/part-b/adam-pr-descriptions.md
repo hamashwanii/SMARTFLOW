@@ -4,8 +4,8 @@ These descriptions are prepared for the official `hamashwanii/SMARTFLOW` reposit
 
 ## PR #1 — Adaptive density scoring
 
-**Branch:** `feature/adam-density-scoring`  
-**Base:** `main` (current main commit refreshed before branch creation)  
+**Branch:** `feature/adam-density-scoring`
+**Base:** `main` (current main commit refreshed before branch creation)
 **Reviewer:** Mohammed Hiwa (`hamashwanii`)
 
 **Title:** Include traffic density in adaptive priority scoring
@@ -24,8 +24,8 @@ The change leaves the 90-second starvation guard, fixed-cycle timing, empty-road
 
 ## PR #2 — Testing and Part B documentation
 
-**Branch:** `docs/adam-partb-testing`  
-**Initial base:** `feature/adam-density-scoring` (stacked so the documentation reflects PR #1)  
+**Branch:** `docs/adam-partb-testing`
+**Initial base:** `feature/adam-density-scoring` (stacked so the documentation reflects PR #1)
 **Reviewer:** Ibrahim Farhad (`ibrahim-farhad-ali`, whose public profile name is `jxdoon`)
 
 **Title:** Add Adam's Part B testing and contribution evidence
