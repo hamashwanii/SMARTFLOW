@@ -1,13 +1,13 @@
-# Our coding standard
+# SMARTFLOW coding standard
 
-## Code (product standard)
-- Follow PEP 8 for Python code.
-- Use verb names for functions and noun names for classes. Write constants in UPPERCASE.
-- Give every class and public function a docstring.
-- Avoid magic numbers. Keep nested if statements to at most two levels.
+## TypeScript and React
 
-## Git (process standard)
-- Never commit directly to main.
-- Create one branch per feature, named feature/<short-name>.
-- Start commit messages with a verb: Add, Fix, Update, or Remove.
-- Merge into main only through a pull request reviewed by a teammate.
+Follow the existing TypeScript style: two-space indentation, single quotes and no semicolons. Use PascalCase for classes, types and React components; camelCase for functions, variables and methods. Use explicit domain types and avoid unnecessary any types. Keep simulation rules separate from React presentation. Store shared timing and physical constants in src/sim/config.ts. Comments should explain assumptions and non-obvious behaviour.
+
+## Git workflow
+
+Keep feature work on feature/<short-name> branches. Use clear commit messages beginning with Add, Fix, Update or Remove. Merge through a pull request reviewed by another team member. Reviews must discuss the actual changes; record actual test results.
+
+## Verification
+
+Run npm test, npm run lint and npm run build before merging. If a check cannot run, state the blocker rather than marking it passed. Never commit node_modules, credentials or generated build output.
