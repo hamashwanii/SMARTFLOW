@@ -1,0 +1,94 @@
+/* SmartFlow — design tokens, base elements and shared primitives (see DESIGN.md). */
+
+:root {
+  --accent: #2356d6;
+  --accent-soft: #e6ecfa;
+  --fixed: #8b9099;
+  --sig-red: #d63b2e;
+  --sig-amber: #e9a20f;
+  --sig-green: #1e9e57;
+  --ink: #16181c;
+  --ink-2: #5b616b;
+  --ink-3: #8b9099;
+  --bg: #f4f3ef;
+  --card: #ffffff;
+  --line: #e3e1db;
+  --sunk: #f0efea;
+  --r-s: 6px;
+  --r-m: 10px;
+  --r-l: 14px;
+  --shadow: 0 1px 2px rgba(20, 20, 20, 0.06);
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --gap: 20px;
+
+  color-scheme: light;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ol,
+ul {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+output {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--ink-3);
+}
+
+.r {
+  text-align: right;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

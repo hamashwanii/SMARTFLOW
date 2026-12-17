@@ -14,8 +14,8 @@ Run isolated scenarios from Reset. Record browser/version, settings, simulation 
 
 | Test | Requirement | Procedure and expected result |
 | --- | --- | --- |
-| AT-01 | US-01 | Start a reset run: status becomes running and simulation time advances. Pause: simulation time and vehicle movement stop. Resume: the existing run continues without clearing queues or counters. |
-| AT-02 | US-01 | Reset a paused run containing traffic: time, queues, processed counts, wait measures and chart history return to initial state. Check both comparison models. |
+| AT-01 | US-01 (legacy reset reference) | Start a reset run: status becomes running and simulation time advances. Pause: simulation time and vehicle movement stop. Resume: the existing run continues without clearing queues or counters. |
+| AT-02 | US-06 (Part A) | Reset a paused run containing traffic: time, queues, processed counts, wait measures and chart history return to initial state. Check both comparison models. |
 | AT-03 | US-02 | Select each displayed speed (0.5×, 1×, 2×, 5×, 10×) and demand level (Low, Medium, High, Extreme). Verify the selected setting and measure progression/arrival behavior. Changing settings before Start must not process vehicles. |
 | AT-04 | US-03 | For A, B, C and D separately, add one car, add heavy traffic and clear the approach. Verify only the intended queue is manually changed and clearing an empty queue never makes it negative. Record the observed heavy-traffic increment rather than assuming its value. |
 | AT-05 | US-04 | At a decision point, give only one approach a queue. It must be selected after any required clearance. Repeat for all four approaches. With all queues empty, expect no active approach and all-red idle. |

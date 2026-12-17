@@ -1,0 +1,20 @@
+> smartflow@0.0.0 test
+> vitest run --reporter=verbose
+
+Branch: main
+Commit: 67e38a75c619411a7e19a28c2e6c41d2203a972c
+
+Test Files  8 passed (8)
+Tests       136 passed (136)
+
+> smartflow@0.0.0 lint
+> oxlint
+
+Lint exited 0.
+
+> smartflow@0.0.0 build
+> tsc -b && vite build
+
+Vite production build completed successfully.
+
+Command note: executed with npm.cmd on Windows because PowerShell blocks npm.ps1. These results were run locally against the latest fetched main branch.
