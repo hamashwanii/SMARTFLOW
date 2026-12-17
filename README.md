@@ -59,3 +59,7 @@ Team members must review the changes, run the checks and explain the submitted w
 - [Validation and peer review](docs/requirements/05-validation.md)
 - [Acceptance scenarios and open decisions](docs/requirements/06-acceptance-tests.md)
 - [P3 project plan](plan/P3-project-planning.md)
+
+## AI-use disclosure
+
+Preparation of this integration and its documentation was assisted by ChatGPT and Claude. Team members reviewed the changes, ran the checks and can explain the submitted work.
