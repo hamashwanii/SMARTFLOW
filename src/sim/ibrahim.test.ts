@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { CONFIG } from './config'
 import { Engine } from './engine'
 import { Simulation } from './simulation'
 import { APPROACHES, type Approach } from './types'
@@ -31,8 +30,9 @@ describe('Ibrahim — vehicle and signal acceptance regression', () => {
     engine.enqueue(car('A', 2))
     engine.step(0.05)
     const initialPosition = engine.vehicles[0].s
+    engine.step(0.05)
+    expect(engine.vehicles[0].s).toBeGreaterThan(initialPosition)
     for (let i = 0; i < 3000 && engine.stats.processed === 0; i++) engine.step(0.05)
-    expect(initialPosition).toBeGreaterThanOrEqual(0)
     expect(engine.stats.processed).toBe(1)
     expect(engine.vehicles).toHaveLength(0)
   })
