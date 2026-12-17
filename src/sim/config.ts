@@ -44,8 +44,9 @@ export const CONFIG = {
   /** Any approach whose oldest vehicle has waited this long is served next. */
   starvationLimit: 90,
 
-  /** Adaptive score weights: P = wQ·Q + wA·A + wW·W + wR·R. */
-  weights: { queue: 6, approaching: 2, wait: 0.8, red: 0.3 },
+  /** Adaptive score weights: P = wQ·Q + wA·A + wD·D + wW·W + wR·R. */
+  /** Density is an ordinal tier from 0 (empty) to 4 (jammed); its maximum term equals one queued-car score. */
+  weights: { queue: 6, approaching: 2, density: 1.5, wait: 0.8, red: 0.3 },
 
   fixedGreenDefault: 30,
 }
