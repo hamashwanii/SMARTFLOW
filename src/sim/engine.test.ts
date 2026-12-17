@@ -272,6 +272,30 @@ describe('fixed-time controller', () => {
 })
 
 describe('adaptive controller', () => {
+  it.each([
+    [0, 'empty', 0],
+    [1, 'light', 1],
+    [3, 'light', 1],
+    [4, 'moderate', 2],
+    [8, 'moderate', 2],
+    [9, 'heavy', 3],
+    [15, 'heavy', 3],
+    [16, 'jammed', 4],
+  ] as const)('includes the %s-car density tier (%s) in the score', (count, density, tier) => {
+    const e = new Engine('adaptive')
+    for (let i = 0; i < count; i++) e.enqueue(spec('A'))
+
+    expect(e.approaches.A.density).toBe(density)
+    expect(e.approaches.A.score).toBe(CONFIG.weights.queue * count + CONFIG.weights.density * tier)
+  })
+
+  it('keeps an empty approach at density empty and score zero', () => {
+    const e = new Engine('adaptive')
+
+    expect(e.approaches.A.density).toBe('empty')
+    expect(e.approaches.A.score).toBe(0)
+  })
+
   for (const level of LEVELS) {
     it(`${level}: only serves roads with demand, honours starvation guard and maxGreen`, () => {
       const sim = new Simulation()

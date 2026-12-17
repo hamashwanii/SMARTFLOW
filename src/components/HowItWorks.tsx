@@ -11,7 +11,7 @@ const STEPS = [
   },
   {
     title: 'Measure',
-    text: 'For every road the controller keeps four readings: queue Q, approaching cars A, the oldest wait W and the red time R (how long the road has had cars while showing red).',
+    text: 'For every road the controller keeps five readings: queue Q, approaching cars A, density tier D, oldest wait W and red time R (how long the road has had cars while showing red).',
   },
   {
     title: 'Score',
@@ -30,6 +30,7 @@ const STEPS = [
 const SYMBOLS = [
   { sym: 'Q', text: `cars queued (slower than ${CONFIG.queuedSpeed} m/s, or waiting to enter)`, weight: w.queue },
   { sym: 'A', text: `cars approaching inside the ${CONFIG.detectionZone} m detector zone`, weight: w.approaching },
+  { sym: 'D', text: 'density tier: empty 0, light 1, moderate 2, heavy 3, jammed 4', weight: w.density },
   { sym: 'W', text: 'seconds the longest-waiting car has been stopped', weight: w.wait },
   { sym: 'R', text: 'seconds the road has had cars while showing red', weight: w.red },
 ]
@@ -82,7 +83,7 @@ export const HowItWorks = memo(function HowItWorks() {
         <div className="how__col">
           <h3 className="how__heading">Priority score</h3>
           <p className="formula">
-            P = {w.queue}·Q + {w.approaching}·A + {w.wait}·W + {w.red}·R
+            P = {w.queue}·Q + {w.approaching}·A + {w.density}·D + {w.wait}·W + {w.red}·R
           </p>
           <dl className="symbols">
             {SYMBOLS.map((s) => (
