@@ -1,0 +1,26 @@
+SMARTFLOW local verification evidence
+Date: 17 December 2026
+Time: 23:03 local
+Branch: docs/adam-partb-testing
+PR #14 base on GitHub: main
+
+Command: npm.cmd test
+Result: PASS
+Test files: 6 passed (6)
+Tests: 108 passed (108)
+Duration: 7.23 seconds
+
+Command: npm.cmd run lint
+Result: PASS
+Oxlint exited successfully with no warning or error output.
+
+Command: npm.cmd run build
+Result: PASS
+TypeScript project build passed; Vite 8.4.3 built 57 modules.
+Output sizes: index.html 0.70 kB (gzip 0.41 kB); CSS 13.50 kB (gzip 3.45 kB); JS 274.34 kB (gzip 87.41 kB).
+
+Command: git diff --check
+Result: PASS (exit 0; no whitespace errors).
+Git printed LF-to-CRLF conversion warnings for Markdown files.
+
+These are local results from the current worktree, including unpushed changes. No browser test or screenshot was produced. BB-01 current-code rerun, BB-03 and BB-04 remain unexecuted; BB-02 remains inconclusive. No result here is a GitHub CI check.

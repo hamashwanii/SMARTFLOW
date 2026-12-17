@@ -4,7 +4,7 @@ Educational four-way adaptive traffic simulation built with React, TypeScript an
 
 ## Team
 
-- Muhammad Hiwa
+- Mohammed Hiwa
 - Darkhan Tahseen
 - Adam Daham
 - Ibrahim Farhad
@@ -37,9 +37,15 @@ The application source was imported from [smartflow-ukhh](https://github.com/ham
 - `src/state/`: UI state and animation loop
 - `src/sim/`: simulation, controllers and automated tests
 - `src/render/`: canvas rendering
+- `Simulation` in `src/sim/simulation.ts` coordinates adaptive and fixed `Engine` instances and sends each the same generated vehicle specifications.
+- `Engine` in `src/sim/engine.ts` updates movement, approach measurements, priority scores and signal phases. The adaptive score includes queue, approaching vehicles, density tier, oldest wait and red time; the 90-second starvation guard is a separate rule.
 - [Existing requirements](docs/requirements/README.md)
 - [Coding standard](CODING_STANDARD.md)
+- [Part B technical report draft](docs/part-b/SMARTFLOW-PartB-Final-Report.md)
+- [Adam's Part B status and handoff](docs/part-b/adam-partb-handoff.md)
+- [Adam's black-box cases](docs/part-b/adam-black-box-tests.md)
+- [Adam's review reports for PR #8 and #9](docs/part-b/adam-peer-review-reports.md)
 
-The simulator uses generated arrivals and does not operate physical traffic equipment. Existing requirements documents use an older story numbering scheme; reconcile it with the final Part A report before claiming traceability.
+The simulator uses generated arrivals and does not operate physical traffic equipment. The older requirements folder has a separate eight-story legacy set. Use the submitted Part A report's 17 stories for final traceability; the detailed status is in the Part B handoff.
 
 Team members must review the changes, run the checks and explain the submitted work.
