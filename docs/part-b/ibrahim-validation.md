@@ -10,7 +10,7 @@ This contribution is limited to the application-developer/simulation-tester resp
 ## Test evidence and limitations
 Executed locally on 17 December 2026 with Node/npm installed in the workspace. `npm.cmd` was used because PowerShell blocks `npm.ps1`.
 
-- `npm.cmd test -- --reporter=verbose`: **118 tests passed across 6 files**.
+- `npm.cmd test -- --reporter=verbose`: **136 tests passed across 8 files** on latest `main` commit `67e38a7`.
 - `npm.cmd run lint`: **passed**.
 - `npm.cmd run build`: **passed**; Vite production bundle generated successfully.
 - Browser run at the local Vite server: the first run exposed the animation-loop startup exception described above. After the fix, a fresh reload started and advanced without a page error. The replacement running capture records `Sim time 00:01` while the UI was still `Running`.
@@ -34,32 +34,32 @@ Evidence files captured from the browser:
 
 ## PR and review evidence
 - [Bug issue #16 - invalid input and animation timing](https://github.com/hamashwanii/SMARTFLOW/issues/16) tracks the defects fixed by these PRs.
-- [PR #10 - simulation validation and Ibrahim tests](https://github.com/hamashwanii/SMARTFLOW/pull/10) is open and contains the executed 118-test/browser evidence update.
-- [PR #11 - frame-delta regression hardening](https://github.com/hamashwanii/SMARTFLOW/pull/11) is open as a separate follow-up and contains the 118-test focused timing suite.
-- [Review on Muhammad/Mohammed's merged PR #5](https://github.com/hamashwanii/SMARTFLOW/pull/5#pullrequestreview-6396224916) records the fixed-cycle validation analysis.
-- [Review on PR #9](https://github.com/hamashwanii/SMARTFLOW/pull/9#pullrequestreview-6396239964) records a second genuine source review; GitHub identifies its author as `derxaninanc-sketch`/Darkhan rather than Adam.
-- PR #11's merge conflict was resolved in `f02c307` by retaining the named frame cap, invalid-input handling, and valid -> invalid -> valid recovery test; GitHub now reports the PR as mergeable.
+- [PR #10 - simulation validation and Ibrahim tests](https://github.com/hamashwanii/SMARTFLOW/pull/10) is merged into `main`.
+- [PR #11 - frame-delta regression hardening](https://github.com/hamashwanii/SMARTFLOW/pull/11) is merged into `main` through the ChatGPT GitHub connection at Ibrahim's request; its merge commit is `67e38a7`.
+- PR #11's conflict resolution was committed in `9ad7a38`, retaining the named frame cap, invalid-input handling, and valid -> invalid -> valid recovery test.
+- [Bug issue #16](https://github.com/hamashwanii/SMARTFLOW/issues/16) is closed with state reason `completed`.
 
 ### Submitted peer-review record
 
-The five submitted review events used for this contribution are listed explicitly below. These records are evidence of submitted reviews, not independent approvals for Ibrahim's open PRs.
+The six peer-review submissions made by Ibrahim are listed explicitly below. These are separate from the teammate approval reviews on Ibrahim's own PRs.
 
 | Review | Reviewer | Target | Recorded position / scope |
 | --- | --- | --- | --- |
-| [Review 6395861308](https://github.com/hamashwanii/SMARTFLOW/pull/10#pullrequestreview-6395861308) | `hamashwanii` | PR #10 | **Changes requested**: invalid animation-frame timestamp, executed documentation, black-box evidence, reflection wording, reviewer and issue follow-up. |
-| [Review 6396217985](https://github.com/hamashwanii/SMARTFLOW/pull/10#pullrequestreview-6396217985) | `hamashwanii` | PR #10 | **Commented**: requested genuine running and Fixed Cycle replacement screenshots and corrected screenshot/document alignment. |
-| [Review 6397362750](https://github.com/hamashwanii/SMARTFLOW/pull/11#pullrequestreview-6397362750) | `ahmedazad06` | PR #11 | **Commented**: requested valid -> invalid -> valid loop-level recovery coverage; addressed in the follow-up branch. |
-| [Review 6396224916](https://github.com/hamashwanii/SMARTFLOW/pull/5#pullrequestreview-6396224916) | `ibrahim-farhad-ali` | PR #5 | **Commented**: fixed-cycle validation analysis and evidence review. |
-| [Review 6396239964](https://github.com/hamashwanii/SMARTFLOW/pull/9#pullrequestreview-6396239964) | `ibrahim-farhad-ali` | PR #9 | **Commented**: source/evidence review; GitHub identifies the PR author as Darkhan, not Adam. |
+| [PR #5 review](https://github.com/hamashwanii/SMARTFLOW/pull/5) (`PRR_kwDOVVrBNc8AAAABfT6llA`) | `ibrahim-farhad-ali` | PR #5 | **Commented**: fixed-cycle validation analysis and evidence review. |
+| [PR #9 review](https://github.com/hamashwanii/SMARTFLOW/pull/9) (`PRR_kwDOVVrBNc8AAAABfT7gXA`) | `ibrahim-farhad-ali` | PR #9 | **Commented**: source/evidence review; GitHub identifies the PR author as Darkhan, not Adam. |
+| [PR #12 review](https://github.com/hamashwanii/SMARTFLOW/pull/12) (`PRR_kwDOVVrBNc8AAAABfUDsiA`) | `ibrahim-farhad-ali` | PR #12 | **Commented**: reset coverage review and suggestion for processed-counter reset coverage. |
+| [PR #14 review 1](https://github.com/hamashwanii/SMARTFLOW/pull/14) (`PRR_kwDOVVrBNc8AAAABfVsaVQ`) | `ibrahim-farhad-ali` | PR #14 | **Commented**: Simulation-test and documentation review. |
+| [PR #14 review 2](https://github.com/hamashwanii/SMARTFLOW/pull/14) (`PRR_kwDOVVrBNc8AAAABfWhr2Q`) | `ibrahim-farhad-ali` | PR #14 | **Commented**: follow-up review of retargeting, report status, and test evidence. |
+| [PR #15 review](https://github.com/hamashwanii/SMARTFLOW/pull/15) (`PRR_kwDOVVrBNc8AAAABfVtS7Q`) | `ibrahim-farhad-ali` | PR #15 | **Commented**: metrics test review and additional coverage suggestions. |
 
-Adam's separate PR #14 documentation identifies Adam's own PR #8/#9 reviews as still pending, so no Adam review is claimed here. Ahmad remains the requested independent reviewer for PRs #10 and #11; approval and merge are still outstanding.
+Ahmad's independent reviews on PRs #10 and #11 are recorded separately in GitHub; they are not counted in Ibrahim's six peer-review submissions.
 
 ## Ibrahim reflection
 During Part B of the SMARTFLOW project, my main responsibilities involved vehicle movement, traffic light transitions, simulation testing, and improving the reliability of the adaptive and fixed-cycle controllers.
 
 My contributions included fixing invalid simulation inputs and resolving an animation timing problem that prevented the simulation from running correctly. I also contributed automated tests covering vehicle queues, signal transitions, fixed-cycle rotation, reset behavior, and invalid inputs.
 
-Through this project, I developed a better understanding of software testing, debugging, version control, and collaborative development. I contributed two pull requests: PR #10 was merged, while PR #11 received an independent approval and remains open and mergeable pending the final merge action. I also submitted review feedback on teammate pull requests and received feedback on my own work. Resolving merge conflicts demonstrated the importance of preserving teammates' contributions while integrating my own changes.
+Through this project, I developed a better understanding of software testing, debugging, version control, and collaborative development. I contributed two successfully merged pull requests and submitted six peer-review events across five teammate pull requests. Resolving merge conflicts demonstrated the importance of preserving teammates' contributions while integrating my own changes.
 
 One important lesson from this project is that successful software development requires more than implementing features. Testing, documentation, communication, and reviewing code are equally important for producing reliable software.
 
