@@ -19,4 +19,14 @@ describe('simulationFrameDelta', () => {
   ])('returns a no-op for invalid frame inputs: %s, %s, %s', (now, last, maxSeconds) => {
     expect(simulationFrameDelta(now, last, maxSeconds)).toBe(0)
   })
+
+  it('recovers on the next valid frame after an invalid timestamp', () => {
+    let last = 100
+    expect(simulationFrameDelta(116, last)).toBeCloseTo(0.016, 5)
+    last = 116
+
+    expect(simulationFrameDelta(Number.NaN, last)).toBe(0)
+    // The loop deliberately does not assign NaN to last.
+    expect(simulationFrameDelta(132, last)).toBeCloseTo(0.016, 5)
+  })
 })

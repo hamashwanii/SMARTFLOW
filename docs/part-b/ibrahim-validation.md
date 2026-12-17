@@ -17,8 +17,8 @@ Executed locally on 17 December 2026 with Node/npm installed in the workspace. `
 ## Black-box test procedures and observed results
 | ID | Steps | Expected | Actual | Verdict |
 | --- | --- | --- | --- | --- |
-| BB-IB-01 Add vehicle | Reset, click **+1** for North, inspect the map/queue, start and pause the simulation. | One North vehicle is added to both controller simulations and the run advances. | North row showed queue `1`; both comparison counts showed `1`; after Start, simulated time advanced and no page error occurred. | **Pass after fix** |
-| BB-IB-02 Fixed Cycle | Reset, set fixed green to `10 s`, select Fixed cycle, select `10x`, run and pause. | Fixed controller reports a 10-second North -> East -> South -> West rotation with clearance. | Fixed-cycle explanation displayed the expected A->B->C->D order and `10 s` green; at capture, South was green with North/East/West red after multiple rotations. | **Pass** |
+| BB-IB-01 Add vehicle | Reset, click **+1** for North, inspect the map/queue, start and pause the simulation. | One North vehicle is added to both controller simulations and the run advances. | North row showed queue `1`; both comparison counts showed `1`. The replacement running capture shows `Sim time 00:01` and `Running`; no page error occurred. | **Pass after fix** |
+| BB-IB-02 Fixed Cycle | Reset, set fixed green to `10 s`, select Fixed cycle, select `10x`, run and pause. | Fixed controller reports a 10-second North -> East -> South -> West rotation with clearance. | The replacement capture shows `Green · South (C)`, `10 s left of 10 s planned`, and North/East/West red. The controller explanation displayed the A->B->C->D order. | **Pass** |
 
 Evidence files captured from the browser:
 - [Add Vehicle before/after evidence](./evidence/add-vehicle-black-box.png)
@@ -32,12 +32,13 @@ Evidence files captured from the browser:
 - Fixed: empty approaches still receive green in A-B-C-D order.
 
 ## PR and review evidence
+- [Bug issue #16 - invalid input and animation timing](https://github.com/hamashwanii/SMARTFLOW/issues/16) tracks the defects fixed by these PRs.
 - [PR #10 - simulation validation and Ibrahim tests](https://github.com/hamashwanii/SMARTFLOW/pull/10) is open and contains the executed 116-test/browser evidence update.
 - [PR #11 - frame-delta regression hardening](https://github.com/hamashwanii/SMARTFLOW/pull/11) is open as a separate follow-up and contains the 116-test focused timing suite.
 - [Review on Muhammad/Mohammed's merged PR #5](https://github.com/hamashwanii/SMARTFLOW/pull/5#pullrequestreview-6396224916) records the fixed-cycle validation analysis.
 - [Review on PR #9](https://github.com/hamashwanii/SMARTFLOW/pull/9#pullrequestreview-6396239964) records a second genuine source review, but GitHub identifies its author as `derxaninanc-sketch`/Darkhan rather than Adam. No Adam-authored PR or non-empty Adam branch was discoverable, so an Adam review is still blocked pending the correct PR link.
 
-## Reflection draft for Ibrahim to personalize
-My responsibilities are vehicle movement, signal transitions, fixed and adaptive controller testing, and regression coverage. I investigated the simulation API, identified invalid numeric inputs that could cause stalled stepping or unintended vehicle counts, and found a separate browser-only startup failure while executing the Add Vehicle test. I added guard conditions, parameterized tests, a frame-delta guard, and browser evidence for adding a vehicle and rotating traffic lights. I still need independent teammate approvals and should personalize this reflection with what I learned from the reviews and any final corrections.
+## Ibrahim reflection
+I was responsible for vehicle movement, signal transitions, fixed and adaptive controller testing, and regression coverage. I found that invalid durations and fractional vehicle counts could corrupt or stall the simulation. During the browser test I also reproduced a startup failure caused by an invalid animation-frame delta. I fixed these cases, added parameterized tests, and captured replacement browser evidence. The review process showed me that a passing unit suite is not enough: screenshots must prove the stated UI result, and an invalid browser timestamp must not affect later valid frames. AI assistance was used during preparation, and I retained that disclosure while relying on teammate review for independent verification.
 
 *Assistance disclosure: source changes and draft documentation were prepared with AI assistance. Review and verification by the student and team are still required.*

@@ -27,7 +27,9 @@ export function useSimulation() {
     let raf = 0
     const loop = (now: number) => {
       const realDt = simulationFrameDelta(now, last)
-      last = now
+      // Keep the last valid clock value so one invalid browser timestamp does
+      // not poison every later frame.
+      if (Number.isFinite(now)) last = now
       // Some browsers can deliver an initial frame with no elapsed time. Do not
       // send a zero/invalid delta into the simulation's positive-step API.
       if (Number.isFinite(realDt) && realDt > 0) {
