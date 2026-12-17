@@ -55,6 +55,14 @@ The five submitted review events used for this contribution are listed explicitl
 Adam's separate PR #14 documentation identifies Adam's own PR #8/#9 reviews as still pending, so no Adam review is claimed here. Ahmad remains the requested independent reviewer for PRs #10 and #11; approval and merge are still outstanding.
 
 ## Ibrahim reflection
-I was responsible for vehicle movement, signal transitions, fixed and adaptive controller testing, and regression coverage. I found that invalid durations and fractional vehicle counts could corrupt or stall the simulation. During the browser test I also reproduced a startup failure caused by an invalid animation-frame delta. I fixed these cases, added parameterized tests, and captured replacement browser evidence. The review process showed me that a passing unit suite is not enough: screenshots must prove the stated UI result, and an invalid browser timestamp must not affect later valid frames. AI assistance was used during preparation, and I retained that disclosure while relying on teammate review for independent verification.
+During Part B of the SMARTFLOW project, my main responsibilities involved vehicle movement, traffic light transitions, simulation testing, and improving the reliability of the adaptive and fixed-cycle controllers.
+
+My contributions included fixing invalid simulation inputs and resolving an animation timing problem that prevented the simulation from running correctly. I also contributed automated tests covering vehicle queues, signal transitions, fixed-cycle rotation, reset behavior, and invalid inputs.
+
+Through this project, I developed a better understanding of software testing, debugging, version control, and collaborative development. I contributed two pull requests: PR #10 was merged, while PR #11 received an independent approval and remains open and mergeable pending the final merge action. I also submitted review feedback on teammate pull requests and received feedback on my own work. Resolving merge conflicts demonstrated the importance of preserving teammates' contributions while integrating my own changes.
+
+One important lesson from this project is that successful software development requires more than implementing features. Testing, documentation, communication, and reviewing code are equally important for producing reliable software.
+
+AI-assisted tools, including ChatGPT and Codex, were used for code suggestions, test design, source inspection, review preparation, and documentation drafting. I reviewed the resulting changes, ran the verification commands, checked the browser evidence, and retained the required AI-use disclosure.
 
 *Assistance disclosure: source changes and draft documentation were prepared with AI assistance. Review and verification by the student and team are still required.*
