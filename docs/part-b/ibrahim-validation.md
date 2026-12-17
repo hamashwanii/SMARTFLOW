@@ -32,7 +32,10 @@ Evidence files captured from the browser:
 - Fixed: empty approaches still receive green in A-B-C-D order.
 
 ## PR and review evidence
-Provide links to the actual pull requests and teammate review submissions. Two independent PRs and two genuine reviews of teammates' source changes are required separately; this document alone does not satisfy them.
+- [PR #10 - simulation validation and Ibrahim tests](https://github.com/hamashwanii/SMARTFLOW/pull/10) is open and contains the executed 108-test/browser evidence update.
+- [PR #11 - frame-delta regression hardening](https://github.com/hamashwanii/SMARTFLOW/pull/11) is open as a separate follow-up and contains the 116-test focused timing suite.
+- [Review on Muhammad/Mohammed's merged PR #5](https://github.com/hamashwanii/SMARTFLOW/pull/5#pullrequestreview-6396224916) records the fixed-cycle validation analysis.
+- [Review on PR #9](https://github.com/hamashwanii/SMARTFLOW/pull/9#pullrequestreview-6396239964) records a second genuine source review, but GitHub identifies its author as `derxaninanc-sketch`/Darkhan rather than Adam. No Adam-authored PR or non-empty Adam branch was discoverable, so an Adam review is still blocked pending the correct PR link.
 
 ## Reflection draft for Ibrahim to personalize
 My responsibilities are vehicle movement, signal transitions, fixed and adaptive controller testing, and regression coverage. I investigated the simulation API, identified invalid numeric inputs that could cause stalled stepping or unintended vehicle counts, and found a separate browser-only startup failure while executing the Add Vehicle test. I added guard conditions, parameterized tests, a frame-delta guard, and browser evidence for adding a vehicle and rotating traffic lights. I still need independent teammate approvals and should personalize this reflection with what I learned from the reviews and any final corrections.
