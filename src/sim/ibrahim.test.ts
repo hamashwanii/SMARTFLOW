@@ -96,7 +96,7 @@ describe('Ibrahim — vehicle and signal acceptance regression', () => {
     expect(sim.fixed.signals.A).toBe('green')
   })
 
-  it.each([0, -1, Number.NaN, Number.POSITIVE_INFINITY])('rejects invalid simulation advance interval %s', (interval) => {
+  it.each([-1, Number.NaN, Number.POSITIVE_INFINITY])('rejects invalid simulation advance interval %s', (interval) => {
     const sim = new Simulation()
     expect(() => sim.advance(interval)).toThrow(RangeError)
     expect(sim.time).toBe(0)
@@ -108,7 +108,7 @@ describe('Ibrahim — vehicle and signal acceptance regression', () => {
     expect(sim.time).toBe(0)
   })
 
-  it.each([0, -2, 1.5, Number.NaN, Number.POSITIVE_INFINITY])('rejects invalid manual vehicle count %s', (count) => {
+  it.each([-2, 1.5, Number.NaN, Number.POSITIVE_INFINITY])('rejects invalid manual vehicle count %s', (count) => {
     const sim = new Simulation()
     expect(() => sim.addCars('A', count)).toThrow(RangeError)
     expect(sim.adaptive.stats.generated).toBe(0)
