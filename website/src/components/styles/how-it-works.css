@@ -1,0 +1,106 @@
+/* How it works section. Tokens live in src/index.css. */
+
+/* ── How it works ────────────────────────────────── */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.step__num {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-bottom: 10px;
+  border-radius: var(--r-s);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.step__title {
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.step__text,
+.how__text,
+.rules dd,
+.symbols dd {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.how__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: 32px;
+}
+
+.how__heading {
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.how__col > .how__heading:not(:first-child) {
+  margin-top: 22px;
+}
+
+.formula {
+  padding: 12px 14px;
+  border-radius: var(--r-m);
+  background: var(--sunk);
+  font-family: var(--mono);
+  font-size: 14px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.symbols {
+  margin-top: 12px;
+}
+
+.symbols__row {
+  display: flex;
+  gap: 10px;
+  padding: 3px 0;
+}
+
+.formula-sym {
+  flex: none;
+  width: 16px;
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+.how__text {
+  margin-top: 10px;
+}
+
+.rules__row + .rules__row {
+  margin-top: 10px;
+}
+
+.rules dt {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.params th,
+.params td {
+  padding: 6px 0;
+  font-size: 13px;
+}
+
+.params th {
+  color: var(--ink-2);
+}
