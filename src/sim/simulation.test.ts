@@ -20,14 +20,26 @@ describe('Simulation configuration', () => {
     },
   )
 
-  it('rejects a non-finite fixed green duration', () => {
-    const simulation = new Simulation()
+  it.each([Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY])(
+    'rejects non-finite fixed green duration %s without changing either controller',
+    (invalidDuration) => {
+      const simulation = new Simulation()
+      const validDuration = 42
+      simulation.fixedGreen = validDuration
 
-    expect(() => {
-      simulation.fixedGreen = Number.POSITIVE_INFINITY
-    }).toThrow(RangeError)
-    expect(simulation.fixedGreen).toBe(CONFIG.fixedGreenDefault)
-  })
+      expect(simulation.fixedGreen).toBe(validDuration)
+      expect(simulation.fixed.fixedGreen).toBe(validDuration)
+      expect(simulation.adaptive.fixedGreen).toBe(validDuration)
+
+      expect(() => {
+        simulation.fixedGreen = invalidDuration
+      }).toThrow(RangeError)
+
+      expect(simulation.fixedGreen).toBe(validDuration)
+      expect(simulation.fixed.fixedGreen).toBe(validDuration)
+      expect(simulation.adaptive.fixedGreen).toBe(validDuration)
+    },
+  )
 }) 
 it('adds the same number of vehicles to both controllers', () => {
   const simulation = new Simulation()

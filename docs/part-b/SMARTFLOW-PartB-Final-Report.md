@@ -15,7 +15,7 @@ The Part A acceptance criteria require adaptive priority to consider queue size,
 
 The main remaining technical acceptance gap is browser verification of the updated scoring and controlled fairness scenarios. BB-01's recorded observation is from before the density change; it remains historical evidence. BB-02 remains inconclusive because East received green for the highest-score reason, not the starvation-guard reason. No current-code manual run or screenshot is claimed. Automated regression tests, lint and production build are recorded in `evidence/adam-checks-2026-12-17.txt` after the final rerun.
 
-At the latest GitHub check on 17 December 2026, PRs #4, #5 and #12 were merged. Adam's PRs #13 and #14 were open. PR #13 had an outstanding comment from Ahmad asking for a behavioral selection test; Adam pushed that test in commit `b5cefb4`. PR #14 was still awaiting Ibrahim's review and correctly remained stacked on PR #13. Across the team, three of ten required PRs were merged; the repository had at least eleven submitted review events, meeting the ten-review team total. Adam still needs two personal reviews and two merged PRs.
+The latest GitHub check shows PRs #4, #5, #12 and #13 merged. Adam's PR #14 remains open and now targets `main`. Ahmad's PR #13 review history includes a later `APPROVED` review. On PR #14, Ibrahim submitted static review feedback; GitHub records his review events as `COMMENTED`, while Ahmad submitted an `APPROVED` review. The local changes below address Ibrahim's code and report requests but have not been pushed. Four of ten required PRs are merged, so six more are needed. The team review minimum remains met; Adam needs two personal reviews and one more merged PR.
 
 ## 2. Project purpose, scope and changes from Part A
 
@@ -81,13 +81,13 @@ These are bounded examples from a small codebase; they do not establish that eve
 
 The component boundaries also separate geometric path calculations in `src/sim/geometry.ts` from drawing helpers in `src/render/`, which reduces coupling between path rules and visual styling.
 
-### 4.1 Module responsibilities and data flow
+### 4.2 Module responsibilities and data flow
 
 The presentation layer sends user choices to the state hook. The hook maintains the in-memory simulation and advances it when the run is active. The coordinator handles run-level operations and shared inputs; each controller then advances its own junction state. Measurement values flow to the road cards, decision explanation, KPIs and comparison history. The canvas renderer reads vehicle and signal state to draw the intersection. This path permits tests to instantiate `Engine` or `Simulation` without mounting the complete React page.
 
 The source uses a parameterized `Engine` with a `mode`, rather than a common controller interface implemented by two subclasses. Adaptive and fixed instances share movement, measurement and signal phase behavior, but the selection rule differs by mode. That design keeps the two runs comparable and limits duplication. It also means an `Engine` remains a relatively broad unit: it has motion, measurement, signal and statistics responsibilities. Splitting those concerns could make future changes more local, but the current report does not propose a wider refactor as part of the density fix.
 
-### 4.2 Signal transition and controller behavior
+### 4.3 Signal transition and controller behavior
 
 Adaptive mode first filters out approaches without demand. If none remain, the engine goes idle and displays all red. When a decision is required, the 90-second fairness guard is checked before ordinary priority selection. It excludes the road just served and ranks eligible starving roads by red time. If no road meets the guard, a sole demanded road can be served directly; otherwise the controller ranks eligible approaches by score and uses the configured order to break ties. This is how the implementation avoids giving green to an empty road and how the fairness rule can overtake the ordinary score.
 
@@ -112,7 +112,7 @@ The crosswalk uses three evidence sources: the exact story and criterion text in
 | US-09 | Clear one approach | Done | PR #9 before/after evidence shows North cleared while East remains populated. |
 | US-10 | View the intersection | Done | PR #9 captures show all four approaches and green, amber and all-red states. |
 | US-11 | View road conditions | Done | PR #9 captures show road measures changing when North is cleared. |
-| US-12 | Score approach demand | Partly done | PR #13 implements density weighting and tests; PR remains open and current-code browser verification is pending. |
+| US-12 | Score approach demand | Partly done | PR #13 merged density weighting and tests; current-code browser verification is pending. |
 | US-13 | Apply fairness | Partly done | Starvation guard and automated regression pass; BB-02 is inconclusive and BB-04 is unrun. |
 | US-14 | Run fixed cycle | Done | Automated rotation/duration checks and PR #9 phase captures support the core behavior. |
 | US-15 | Compare controllers | Partly done | Shared-input code and tests exist; capture both displayed panels under the same scenario. |
@@ -137,7 +137,7 @@ The crosswalk uses three evidence sources: the exact story and criterion text in
 
 Adam's `src/sim/engine.test.ts` contribution contains parameterized density category boundaries for queue counts 0, 1, 3, 4, 8, 9, 15 and 16; a separate empty-approach assertion; and a two-road selection case showing the density term changes the selected road. It also runs alongside existing engine tests for starvation, fixed rotation, idle all-red, movement, reset determinism and signal-safety invariants.
 
-Adam's `src/sim/simulation.test.ts` contains three parameter rows for fixed-green clamping, a `RangeError` case for positive infinity, a paired-controller add case and a paired-controller clear case. The `Simulation` module is Ibrahim's assigned area, as confirmed by Adam from the team/Part A assignment. The test belongs in PR #14, but Ibrahim's review is pending; therefore reviewed-teammate-module evidence is not complete yet.
+Adam's `src/sim/simulation.test.ts` contains three parameter rows for fixed-green clamping, three parameter rows for non-finite rejection, a paired-controller add case and a paired-controller clear case. The error cases set a valid non-default duration first, attempt NaN and both infinities, expect `RangeError`, and confirm both controllers retain the valid setting. The `Simulation` module is Ibrahim's assigned area, as confirmed by Adam from the team/Part A assignment. Ibrahim submitted review feedback on the test; GitHub records that review as `COMMENTED`, while Ahmad submitted an `APPROVED` review. The current local refinement has not been pushed.
 
 The combined local verification record after the latest rerun gives the exact number of files/cases, lint output and production bundle result. It is not a CI run attached to either pull request. A passing test count alone does not prove individual authorship; the relevant PR diffs identify the cases attributed here.
 
@@ -158,7 +158,7 @@ No current-code browser automation or fresh screenshots were possible in this en
 
 The test suite is run with Vitest from the repository root. `engine.test.ts` exercises model invariants, movement and controller choices; `fixedGreen.test.ts` covers timing validation; `geometry.test.ts` checks path calculations; `reset.qa.test.ts` checks reset behavior; `smoke.test.ts` checks integration-level construction; and Adam's `simulation.test.ts` checks the coordinator boundary assigned to Ibrahim. The test files include deterministic cases and longer simulated runs. The source package includes the test files alongside the implementation so that reviewers can rerun the suite.
 
-After adding Ahmad's requested selection test, the combined workspace passed 106 cases across six files. An isolated PR #13 path passed 100 cases across five files with the separate `simulation.test.ts` excluded. The focus engine run passed 36 cases. The commands, durations and build summary are copied into `evidence/adam-checks-2026-12-17.txt`. That record identifies the date and branch, and expressly labels its results as local rather than GitHub CI. The PR API reported zero check runs on Adam's two heads; reviewers should therefore rerun checks against the exact current commits before merging.
+The latest combined local run passed 108 cases across six files. The requested lint, build and `git diff --check` commands also passed. Exact date, duration and build output are recorded in `evidence/adam-checks-2026-12-17.txt`. These results are from the local, unpushed worktree and are not GitHub CI results; they should be rerun against the published PR head after the changes are pushed.
 
 ### 6.4 Remaining manual evidence protocol
 
@@ -170,7 +170,7 @@ For BB-03, read the four scores before starting: with no elapsed time, queued-on
 
 | ID | Finding | Status and evidence |
 |---|---|---|
-| DEF-AD-01 | Density was classified and displayed but omitted from adaptive score, contrary to Part A US-12 AC1. | Fixed in Adam PR #13; review and merge are pending. The 1.5-point tier is a starting calibration, not an optimum. |
+| DEF-AD-01 | Density was classified and displayed but omitted from adaptive score, contrary to Part A US-12 AC1. | Fixed and merged in Adam PR #13. BB-03 manual acceptance is still pending. The 1.5-point tier is a starting calibration, not an optimum. |
 | REV-08-01 | PR #8 class diagram types `Engine.active` and `averageWait` as non-null although implementation permits null. | Review finding prepared; Adam should personally verify and submit a review. |
 | REV-09-01 | PR #9 removes the existing AI-use disclosure and retains a stale story-numbering statement. | Mohammed's current review requests changes; restore disclosure and update traceability. |
 
@@ -180,43 +180,43 @@ The review findings are not represented as GitHub issues; only DEF-AD-01 is a lo
 
 PR #13 began with the density gap identified by comparing `Engine.measure()` to US-12 AC1. The implementation change is limited to the score weight, tier mapping, displayed formula and related tests. Ahmad's review then asked for evidence that the term can change selection. The new controlled two-road test supplies that behavior-level check while keeping the original boundary tests. This sequence makes the requirement, defect, source change, test and review request traceable.
 
-PR #14 records Adam's test and documentation work separately from the scoring implementation. It is stacked on PR #13 so reviewers see the same scoring context. Its current changed-file list includes report and testing material plus `simulation.test.ts`; GitHub comparison confirms it does not duplicate the four scoring files. If #13 merges, the existing #14 should be retargeted to `main`, then its changed-file list should be rechecked before merge.
+PR #14 records Adam's test and documentation work separately from the scoring implementation. It now targets `main` after PR #13 merged. Recheck its changed-file list after the local updates are pushed to confirm it still contains only PR #14 work. The current invalid-duration test refinement is local and has not been pushed.
 
-The peer-review reports also note defects or stale statements in other members' open work without editing their branches. Adam's role is to inspect and submit his own reviews, not to overwrite Darkhan's code or claim his tests. The human review actions are intentionally left pending until the appropriate account owner submits them.
+The peer-review reports also note defects or stale statements in other members' open work without editing their branches. Adam's role is to inspect and submit his own reviews, not to overwrite Darkhan's code or claim his tests. His reviews on PRs #8 and #9 remain for Adam to submit personally.
 
 ## 8. GitHub collaboration and team contribution
 
-The latest repository query found PR #4 (application integration), #5 (fixed-green validation) and #12 (reset tests) merged. PR #8 and #9 by Darkhan, #10 and #11 by Ibrahim, #13 and #14 by Adam, and #15 by Ahmad were open. PR #13 targets `main`; PR #14 targets `feature/adam-density-scoring` and includes the current scoring commit as an ancestor. Both Adam PRs had no reported CI check runs. The source package and local checks do not imply review or merge.
+The latest repository query found PR #4, #5, #12 and #13 merged. PR #8/#9 by Darkhan, #10/#11 by Ibrahim, #14 by Adam and #15 by Ahmad remain open. PR #14 targets `main`. Ibrahim submitted two review comments on #14 (GitHub state `COMMENTED`); Ahmad submitted an `APPROVED` review. The source package and local checks do not imply merge.
 
 | Member | Merged PRs | Reviews submitted | Test cases identifiable in PR diffs | Remaining requirement |
 |---|---|---|---|---|
 | Mohammed Hiwa (`hamashwanii`) | #4, #5 | #8, #9, #10 (3) | 8 fixed-green cases in #5 | Meets 2 merged PRs, 2 reviews and 5 tests based on visible records. |
-| Adam Daham (`adamD001-tech`) | None; #13 and #14 open | 0 | 10 in #13; 6 in #14 | Needs 2 merged PRs and 2 personal reviews; teammate review of #13/#14 also pending. |
+| Adam Daham (`adamD001-tech`) | #13 (1); #14 open | 0 on other members' PRs | 10 in merged #13; 8 in #14 after the local update | Needs 1 more merged PR and 2 personal reviews. Ibrahim has submitted comments on #14; Ahmad's review is approved. |
 | Darkhan Tahseen (`derxaninanc-sketch`) | None; #6/#7 closed unmerged | #4, #5 (2) | 12 in open #9 | Needs 2 merged PRs; address feedback on #8/#9. |
-| Ibrahim Farhad (`ibrahim-farhad-ali`, profile `jxdoon`) | None; #10/#11 open | #5, #9, #12 (3) | 20 in #10; #11 repeats those plus 8 additional frame-delta cases | Needs 2 merged PRs; resolve reviewer feedback and avoid double-counting overlap. |
-| Ahmad Azad (`ahmedazad06`) | #12; #15 open | #11, #13 (2) | 2 in merged #12; 6 in open #15 | Needs 1 more merged PR and 3 more accepted cases if only merged tests count; Ibrahim's #15 review is pending. |
+| Ibrahim Farhad (`ibrahim-farhad-ali`, profile `jxdoon`) | None; #10/#11 open | #5, #9, #12, #14 (4 distinct PRs) | 20 in #10; #11 repeats those plus 8 additional frame-delta cases | Needs 2 merged PRs; resolve reviewer feedback and avoid double-counting overlap. |
+| Ahmad Azad (`ahmedazad06`) | #12; #15 open | #11, #13, #14 (3 distinct PRs) | 2 in merged #12; 6 in open #15 | Needs 1 more merged PR and 3 more accepted cases if only merged tests count; Ibrahim's #15 review is pending. |
 
-These figures describe visible repository records, not a lecturer's final determination of individual test authorship. PR #9 is Darkhan's contribution, not Adam's. PR #15 is Ahmad's contribution, not Adam's. The team has three of ten merged PRs, so seven more are required. Eleven review events across eight PRs represent ten distinct reviewer/PR pairs, meeting the ten-review team total; Adam still needs two individual reviews, and the team's merged-PR minimum is not met.
+These figures describe visible repository records, not a lecturer's final determination of individual test authorship. PR #9 is Darkhan's contribution, not Adam's. PR #15 is Ahmad's contribution, not Adam's. The team has four of ten merged PRs, so six more are required. Fifteen review events across nine PRs represent twelve distinct reviewer/PR pairs, meeting the ten-review team total; Adam still needs two individual reviews, and the team's merged-PR minimum is not met.
 
 ### 8.1 Team actions
 
-- **Mohammed:** review and merge eligible team PRs after checking their diffs. PR #13 requests Mohammed's review; Ahmad's selection-test request has been addressed in commit `b5cefb4`.
-- **Adam:** obtain two merged PRs, submit reviews on #8 and #9, secure teammate review of #13 and #14, and complete current-code browser tests.
+- **Mohammed:** review and merge eligible team PRs after checking their diffs. PR #13's density contribution is merged.
+- **Adam:** obtain one more merged PR, submit reviews on #8 and #9, and complete current-code browser tests. PR #14 is open on `main`; Ibrahim submitted comments and Ahmad approved it.
 - **Darkhan:** update #8 types, SOLID examples and stale status text; restore the AI disclosure and correct the source-note in #9; then seek two merges.
-- **Ibrahim:** review PR #14 and Ahmad's #15; address feedback on his own #10/#11 and obtain two merges.
+- **Ibrahim:** respond to feedback on his own #10/#11 and obtain two merges. He submitted review comments on Adam's #14; Ahmad formally approved it. Ibrahim's GitHub review state on #14 is `COMMENTED`.
 - **Ahmad:** obtain one more merged PR; PR #15 has six metrics cases and awaits Ibrahim's review.
 
 ## 9. Results summary
 
 The automated checks demonstrate that the source tree builds and the deterministic model tests pass for the checked local working tree. The density contribution is bounded and has direct boundary and decision-selection coverage. Separate engine tests continue to exercise the 90-second guard, fixed rotation, red/green safety and idle behavior.
 
-Acceptance is not complete. PR #13/#14 are not merged, manual updated-code behavior has not been observed in a browser, the full team needs seven further merges, and some non-functional targets have not been measured. Browser screenshots in PR #9 support only the scenarios and commit they document; they are not evidence for Adam's new density scoring or starvation runs.
+Acceptance is not complete. PR #13 is merged and PR #14 remains open, manual updated-code behavior has not been observed in a browser, the team needs six further merges, and some non-functional targets have not been measured. Browser screenshots in PR #9 support only the scenarios and commit they document; they are not evidence for Adam's new density scoring or starvation runs.
 
 ## 10. Reflection and contribution statement
 
 ### 10.1 Adam's contribution facts
 
-Adam's work in this submission covers the adaptive density term, tests for its boundaries and selection effect, tests in Ibrahim's `Simulation` module, black-box procedures, source-grounded architecture/SOLID notes, story traceability and team handoff documentation. His two PRs are open; he has not submitted personal reviews on #8 or #9. He has not yet completed the requested browser runs. The report does not assign a percentage of work or claim that any other member's contribution belongs to Adam.
+Adam's work in this submission covers the adaptive density term, tests for its boundaries and selection effect, tests in Ibrahim's `Simulation` module, black-box procedures, source-grounded architecture/SOLID notes, story traceability and team handoff documentation. PR #13 is merged and PR #14 is open. Adam has not submitted personal reviews on #8 or #9. He has not yet completed the requested browser runs. The report does not assign a percentage of work or claim that any other member's contribution belongs to Adam.
 
 ### 10.2 Personal reflection, for Adam to complete
 
@@ -224,7 +224,7 @@ Adam should replace this prompt with his own account of what changed in his unde
 
 ### 10.3 Team contribution statement
 
-The team history shows merged work from Mohammed (#4/#5) and Ahmad (#12), open contributions from Darkhan (#8/#9), Ibrahim (#10/#11), Adam (#13/#14) and Ahmad (#15), and review activity from all members except Adam. The exact counts and outstanding items are in Section 8. No meeting record, attendance, percentage split, signature or unsubmitted review is claimed.
+The team history shows merged work from Mohammed (#4/#5), Ahmad (#12) and Adam (#13), open contributions from Darkhan (#8/#9), Ibrahim (#10/#11), Adam (#14) and Ahmad (#15), and review activity from all members except Adam. The exact counts and outstanding items are in Section 8. No meeting record, attendance, percentage split, signature or unsubmitted review is claimed.
 
 ## 11. AI-use disclosure
 
@@ -254,8 +254,8 @@ ChatGPT and Codex assisted with code suggestions, test design, source inspection
 
 - [ ] Run current-code BB-01, BB-03 and BB-04; retain BB-02's inconclusive historical result.
 - [ ] Adam personally submits independent reviews on PR #8 and PR #9.
-- [ ] Mohammed reviews PR #13; Ibrahim reviews PR #14; do not merge without the required human review.
-- [ ] After PR #13 merges, retarget existing PR #14 to `main` and confirm its diff.
+- [ ] The density change is merged as PR #13. Confirm PR #14 still targets `main` after local updates are pushed and recheck its changed-file list.
+- [ ] Ibrahim has submitted review comments and Ahmad has approved PR #14. After the local test/report fixes are pushed, confirm whether Ibrahim records a formal approval before merge.
 - [ ] Complete Adam's personal reflection and ensure the AI-use disclosure matches course policy.
 - [ ] Add authentic evidence for NFR-01–NFR-07 and complete team merge minimums.
 - [ ] Include the original Part A DOCX separately if required by the submission instructions.

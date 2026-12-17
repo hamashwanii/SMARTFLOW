@@ -30,7 +30,7 @@ These are modest examples in a small educational application, not a claim that e
 
 **Reviewer feedback and response:** Ahmad asked for a two-road case showing the density term can change the selected approach. Commit `b5cefb4` adds a decision-boundary case: without the density term A's ordinary score is 24.39 versus B's 24; with density A is 25.89 and B is 27, so the controller selects B. This is a controlled decision-state test; the parameterized tests separately verify measured density categories and scores. The focused engine suite passed 36/36 after the change. The full combined suite and build are rerun in the current handoff evidence.
 
-**Current GitHub state:** open PR #13, base `main`, current head `b5cefb4`, reviewer requested `hamashwanii`. Ahmad's `COMMENTED` review requests the decision-selection regression; no CI check runs were reported at the latest status query. The new commit is pushed; no review reply has been posted.
+**Current GitHub state:** PR #13 is merged into `main` at merge time 19:41 UTC on 17 December 2026. Ahmad submitted a comment followed by an `APPROVED` review. The added decision-selection case was included in the merged PR.
 
 **Reviewer:** Mohammed Hiwa (hamashwanii), with Ibrahim asked to comment on the `Simulation`/controller boundary where relevant.
 
@@ -42,6 +42,6 @@ These are modest examples in a small educational application, not a claim that e
 
 **Files:** `README.md`, `CODING_STANDARD.md`, `DESIGN.md`, `docs/requirements/README.md`, `docs/part-b/adam-black-box-tests.md`, `docs/part-b/adam-contribution.md`, `docs/part-b/adam-partb-handoff.md`, `docs/part-b/adam-architecture-diagrams.md`, `docs/part-b/adam-pr-descriptions.md`, `docs/part-b/evidence/adam-checks-2026-12-17.txt`, `src/sim/simulation.test.ts`.
 
-**Current GitHub state:** open PR #14, base `feature/adam-density-scoring`, reviewer requested `ibrahim-farhad-ali`, with no submitted review or CI check runs at the latest query. The branch contains the merge of PR #13 head `b5cefb4`, so its comparison remains limited to the PR #14 contribution.
+**Current GitHub state:** PR #14 is open and targets `main`. Ibrahim has submitted review feedback; GitHub records his review state as `COMMENTED`, not `APPROVED`. Ahmad submitted an `APPROVED` review. Adam's latest local update addresses Ibrahim's invalid-duration test request; it has not been pushed. The reviewer's comments also requested current PR/handoff status and removal of a duplicate section number.
 
-**Reviewer:** Ibrahim Farhad (`ibrahim-farhad-ali`, profile name `jxdoon`). Review has been requested; it has not yet been submitted.
+**Reviewer:** Ibrahim Farhad (`ibrahim-farhad-ali`, profile name `jxdoon`). His review comments are submitted; no formal `APPROVED` review state from Ibrahim appears in GitHub's review history as of the latest read.

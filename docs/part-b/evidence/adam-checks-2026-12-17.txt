@@ -1,25 +1,14 @@
 SMARTFLOW local verification evidence
 Date: 17 December 2026
-Branch: docs/adam-partb-testing, including density branch commit b5cefb4
+Time: 23:03 local
+Branch: docs/adam-partb-testing
+PR #14 base on GitHub: main
 
 Command: npm.cmd test
 Result: PASS
 Test files: 6 passed (6)
-Tests: 106 passed (106)
-Duration: 7.09 seconds
-
-Command: npm.cmd test -- --exclude src/sim/simulation.test.ts
-Purpose: isolate the PR #13 code/test tree from the additional PR #14 Simulation tests
-Result: PASS
-Test files: 5 passed (5)
-Tests: 100 passed (100)
-Duration: 6.69 seconds
-
-Focused command: npm.cmd test -- src/sim/engine.test.ts
-Result after the reviewer-requested selection regression: PASS
-Test files: 1 passed (1)
-Tests: 36 passed (36)
-Duration: 6.66 seconds
+Tests: 108 passed (108)
+Duration: 7.23 seconds
 
 Command: npm.cmd run lint
 Result: PASS
@@ -31,6 +20,7 @@ TypeScript project build passed; Vite 8.4.3 built 57 modules.
 Output sizes: index.html 0.70 kB (gzip 0.41 kB); CSS 13.50 kB (gzip 3.45 kB); JS 274.34 kB (gzip 87.41 kB).
 
 Command: git diff --check
-Result: PASS after removing Markdown trailing spaces.
+Result: PASS (exit 0; no whitespace errors).
+Git printed LF-to-CRLF conversion warnings for Markdown files.
 
-These are local results for the combined source tree. The filtered run counts the five test files on the PR #13 code path and excludes Adam's six Simulation test cases. They are not CI results. No browser automation was available; BB-01 current-code rerun, BB-03 and BB-04 remain unexecuted.
+These are local results from the current worktree, including unpushed changes. No browser test or screenshot was produced. BB-01 current-code rerun, BB-03 and BB-04 remain unexecuted; BB-02 remains inconclusive. No result here is a GitHub CI check.
