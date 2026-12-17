@@ -97,6 +97,9 @@ export class Simulation {
   }
 
   addCars(approach: Approach, count: number) {
+    if (!Number.isSafeInteger(count) || count <= 0) {
+      throw new RangeError('Vehicle count must be a positive safe integer')
+    }
     for (let i = 0; i < count; i++) {
       const spec = this.makeSpec(approach)
       this.adaptive.enqueue(spec)
@@ -111,6 +114,9 @@ export class Simulation {
 
   /** Advance both junctions by `seconds` of simulated time using fixed sub-steps. */
   advance(seconds: number, stepSize = 0.05) {
+    if (!Number.isFinite(seconds) || seconds <= 0 || !Number.isFinite(stepSize) || stepSize <= 0) {
+      throw new RangeError('Simulation duration and step size must be positive finite numbers')
+    }
     let remaining = seconds
     while (remaining > 1e-9) {
       const dt = Math.min(stepSize, remaining)
