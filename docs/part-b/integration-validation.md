@@ -10,3 +10,5 @@ Executed on 16 December 2026 in the assistant execution environment using Node v
 - npm run build: TypeScript and Vite production bundle completed, exit 0.
 
 These are command-line checks. Browser acceptance tests, teammate review and the final deployed build remain outstanding. These checks do not establish independent student authorship or peer review.
+
+This integration and validation were performed with ChatGPT assistance; they are not evidence of independent student authorship or peer review.
