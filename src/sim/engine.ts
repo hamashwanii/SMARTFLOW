@@ -42,6 +42,10 @@ function densityOf(queue: number): ApproachState['density'] {
   return 'jammed'
 }
 
+function densityTier(density: ApproachState['density']): number {
+  return { empty: 0, light: 1, moderate: 2, heavy: 3, jammed: 4 }[density]
+}
+
 /**
  * One junction + one signal controller. The simulation runs two of these side by side
  * (adaptive and fixed) and feeds them the exact same arrivals.
@@ -293,7 +297,7 @@ export class Engine {
       else if (st.signal !== 'green') st.redTime += dt
       st.score = hasDemand
         ? Math.round(
-            (weights.queue * st.queue + weights.approaching * st.approaching + weights.wait * st.oldestWait + weights.red * st.redTime) *
+            (weights.queue * st.queue + weights.approaching * st.approaching + weights.density * densityTier(st.density) + weights.wait * st.oldestWait + weights.red * st.redTime) *
               10,
           ) / 10
         : 0

@@ -272,6 +272,54 @@ describe('fixed-time controller', () => {
 })
 
 describe('adaptive controller', () => {
+  it.each([
+    [0, 'empty', 0],
+    [1, 'light', 1],
+    [3, 'light', 1],
+    [4, 'moderate', 2],
+    [8, 'moderate', 2],
+    [9, 'heavy', 3],
+    [15, 'heavy', 3],
+    [16, 'jammed', 4],
+  ] as const)('includes the %s-car density tier (%s) in the score', (count, density, tier) => {
+    const e = new Engine('adaptive')
+    for (let i = 0; i < count; i++) e.enqueue(spec('A'))
+
+    expect(e.approaches.A.density).toBe(density)
+    expect(e.approaches.A.score).toBe(CONFIG.weights.queue * count + CONFIG.weights.density * tier)
+  })
+
+  it('keeps an empty approach at density empty and score zero', () => {
+    const e = new Engine('adaptive')
+
+    expect(e.approaches.A.density).toBe('empty')
+    expect(e.approaches.A.score).toBe(0)
+  })
+
+  it('lets the density term change the selected road when the non-density scores are close', () => {
+    const e = new Engine('adaptive')
+    const a = e.approaches.A
+    const b = e.approaches.B
+    a.queue = 3
+    a.density = 'light'
+    a.redTime = 21.3
+    a.score = CONFIG.weights.queue * a.queue + CONFIG.weights.density + CONFIG.weights.red * a.redTime
+    b.queue = 4
+    b.density = 'moderate'
+    b.score = CONFIG.weights.queue * b.queue + CONFIG.weights.density * 2
+
+    // Exercise the controller's decision boundary with a coherent measured-state fixture:
+    // without density A scores 24.39 vs B's 24, while density raises B to 27.
+    ;(e as unknown as { decide: () => void }).decide()
+
+    const densityScores = e.decisions[0].scores
+    const withoutDensity = (approach: Approach) => densityScores[approach] - CONFIG.weights.density * ({ empty: 0, light: 1, moderate: 2, heavy: 3, jammed: 4 }[e.approaches[approach].density])
+    expect(withoutDensity('A')).toBeGreaterThan(withoutDensity('B'))
+    expect(densityScores.A).toBeLessThan(densityScores.B)
+    expect(e.decisions[0].approach).toBe('B')
+    expect(e.decisions[0].reason).toBe('highest-score')
+  })
+
   for (const level of LEVELS) {
     it(`${level}: only serves roads with demand, honours starvation guard and maxGreen`, () => {
       const sim = new Simulation()
