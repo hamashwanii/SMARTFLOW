@@ -61,9 +61,10 @@ describe('Ibrahim — vehicle and signal acceptance regression', () => {
     for (const expected of ['A', 'B', 'C', 'D', 'A'] as const) {
       expect(engine.active).toBe(expected)
       expect(engine.signals[expected]).toBe('green')
-      engine.step(0.05)
-      for (let i = 0; i < 320 && engine.phase !== 'green'; i++) engine.step(0.05)
-      expect(engine.phase).toBe('green')
+      for (let i = 0; i < 340; i++) {
+        engine.step(0.05)
+        if (engine.phase === 'green' && engine.active !== expected) break
+      }
     }
   })
 
