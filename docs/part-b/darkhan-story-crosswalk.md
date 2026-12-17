@@ -1,8 +1,8 @@
 # Part B user-story crosswalk and acceptance checklist
 
-## Numbering decision required
+## Authoritative Part A numbering and legacy crosswalk
 
-The current repository's `docs/requirements/03-requirements.md` defines **eight** functional stories (US-01 through US-08) and five NFRs. The separately supplied Part A report uses **seventeen** differently numbered stories. They cannot be treated as the same IDs. This document records both and leaves final approval to the team.
+The current repository's `docs/requirements/03-requirements.md` defines **eight** functional stories (US-01 through US-08) and five NFRs. The separately supplied Part A report uses **seventeen** differently numbered stories. They cannot be treated as the same IDs. The 17-story Part A report is authoritative for Part B; the eight GitHub IDs below are legacy references only.
 
 | GitHub requirements ID | GitHub requirement | Main implementation path (PR #4) | Source review |
 |---|---|---|---|
@@ -30,7 +30,7 @@ The current repository's `docs/requirements/03-requirements.md` defines **eight*
 | US-09 | Clear road | Could | `clear` implemented |
 | US-10 | Four-way intersection | Must | Canvas renderer and four approaches present |
 | US-11 | Road condition display | Must | Per-approach measurements present |
-| US-12 | Adaptive score (incl. density) | Must | Priority based on queue/approaching/wait/red; density is a display classification, not a separate weighted term |
+| US-12 | Adaptive score (incl. density) | Must | Partially implemented: priority based on queue/approaching/wait/red; density is a display classification, not a separate weighted term |
 | US-13 | Fairness / starvation | Must | Starvation guard present |
 | US-14 | Fixed cycle | Must | Round-robin fixed mode present |
 | US-15 | Strategy comparison | Should | Paired simulations and comparison panel present |
@@ -51,5 +51,5 @@ The current repository's `docs/requirements/03-requirements.md` defines **eight*
 1. Record the actual source commit, browser, date and screenshot for each case.
 2. Record *actual* observations and select Pass or Fail; do not copy expected results into the Actual column.
 3. Investigate and log any discrepancy as a reproducible defect.
-4. Ask the team/Product Owner to resolve the 8-versus-17-story naming before assembling the final report.
+4. Use the authoritative 17-story Part A numbering in the final report.
 5. Verify NFR-02 keyboard operability separately; presence of buttons does not establish accessibility.

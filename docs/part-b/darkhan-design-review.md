@@ -129,9 +129,9 @@ stateDiagram-v2
 
 1. **Single Responsibility — simulation coordination:** `src/sim/simulation.ts` owns demand generation, paired controller execution and history sampling. It does not draw the map.
 2. **Single Responsibility — geometric calculations:** `src/sim/geometry.ts` computes travel paths; `src/render/` consumes geometry to draw the junction and vehicles. Rendering styles are not embedded in path planning.
-3. **Single Responsibility — focused presentation:** `src/components/ApproachTable.tsx`, `Charts.tsx` and `Comparison.tsx` each focus on a different visual concern while `Engine` calculates controller choices.
+3. **Interface Segregation (partial):** `VehicleSpec` describes arrival inputs separately from the runtime `Vehicle` interface, so arrival producers need not supply motion state. UI components still accept the full `Engine`, leaving room for narrower read-only interfaces.
 
-These are *examples of responsibility separation*, not evidence that the entire implementation meets all five SOLID principles. In particular, `Engine` still combines motion dynamics, priority measurement and signal transitions, so it has refactoring opportunities.
+These are *examples of responsibility separation and partial interface segregation*, not evidence that the entire implementation meets all five SOLID principles. In particular, `Engine` still combines motion dynamics, priority measurement and signal transitions, so it has refactoring opportunities.
 
 ## Changes and limitations compared with the Part A design
 
@@ -149,4 +149,4 @@ These are *examples of responsibility separation*, not evidence that the entire 
 - Confirm the final merged commit and compare these diagrams with it.
 - Verify yellow/all-red transitions and non-overlapping greens with both automated and browser scenarios.
 - Keep actual test output, browser screenshots and meaningful independent review records.
-- Resolve the story-ID conflict documented in [the requirements crosswalk](darkhan-story-crosswalk.md).
+- Use the authoritative Part A story IDs documented in [the requirements crosswalk](darkhan-story-crosswalk.md).
