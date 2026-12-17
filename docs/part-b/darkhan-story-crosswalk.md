@@ -43,8 +43,8 @@ The current repository's `docs/requirements/03-requirements.md` defines **eight*
 
 | Case | Reference | Setup | Steps | Expected | Actual / evidence | Result |
 |---|---|---|---|---|---|---|
-| BB-D01 | Part A US-10 | Open the merged app in a browser | Observe all approaches; run until at least one signal change | North/East/South/West displayed, one green maximum, yellow and all-red clearance visible | Not yet executed | Pending |
-| BB-D02 | Part A US-11 | Pause simulation, disable random arrival if available | Add three cars to North and four to East, inspect road cards, clear North | Correct queues and road conditions update, East remains populated when North cleared, no negative values | Not yet executed | Pending |
+| BB-D01 | Part A US-10 | Open the merged app in a browser | Observe all approaches; run until at least one signal change | North/East/South/West displayed, one green maximum, yellow and all-red clearance visible | Executed on model-tests commit 5bfcc99; see PR #9 evidence | Pass |
+| BB-D02 | Part A US-11 | Pause simulation, disable random arrival if available | Add three cars to North and four to East, inspect road cards, clear North | Correct queues and road conditions update, East remains populated when North cleared, no negative values | Executed on model-tests commit 5bfcc99; see PR #9 evidence | Pass |
 
 ## Requirements verification steps
 
