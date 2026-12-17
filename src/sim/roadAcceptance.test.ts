@@ -104,4 +104,21 @@ describe('Part B road and controller acceptance regressions', () => {
     expect(engine.approaches.B.density).toBe('empty')
     expect(engine.approaches.C.density).toBe('empty')
   })
+  it('rejects NaN fixed green without altering either controller', () => {
+    const sim = new Simulation()
+    const previous = sim.fixedGreen
+    expect(() => { sim.fixedGreen = Number.NaN }).toThrow(RangeError)
+    expect(sim.adaptive.fixedGreen).toBe(previous)
+    expect(sim.fixed.fixedGreen).toBe(previous)
+  })
+
+  it('shares vehicle IDs and turns between controllers', () => {
+    const sim = new Simulation()
+    sim.randomArrivals = false
+    sim.addCars('A', 1)
+    sim.advance(0.1)
+    const specs = (engine: Engine) => engine.vehicles.map(({ id, turn }) => ({ id, turn }))
+    expect(specs(sim.adaptive)).toHaveLength(1)
+    expect(specs(sim.fixed)).toEqual(specs(sim.adaptive))
+  })
 })
