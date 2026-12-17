@@ -1,0 +1,45 @@
+# Ibrahim Farhad - vehicle movement and traffic-controller verification
+
+## Scope
+This contribution is limited to the application-developer/simulation-tester responsibilities:
+- `src/sim/simulation.ts`: guard invalid programmatic input. Invalid durations, step sizes and vehicle counts are rejected before state changes; zero cars and zero simulated time remain valid no-ops.
+- `src/state/useSimulation.ts`: fix a browser-only startup failure found during black-box testing. An initial animation frame could produce a non-positive/invalid delta and throw from `Simulation.advance`, leaving the UI at `00:00`. The animation loop now skips only that invalid frame and continues on the next frame.
+- `src/state/frameDelta.ts`: centralize the frame-delta cap and retain the last valid timestamp after invalid browser input; the recovery sequence is covered by parameterized timing tests.
+- `src/sim/ibrahim.test.ts`: automated Vitest coverage for vehicle arrival/departure, green/yellow/all-red transitions, fixed-cycle rotation, reset, adaptive selection, and parameterized invalid inputs. Geometry and controller are teammate/shared modules also covered.
+
+## Test evidence and limitations
+Executed locally on 17 December 2026 with Node/npm installed in the workspace. `npm.cmd` was used because PowerShell blocks `npm.ps1`.
+
+- `npm.cmd test -- --reporter=verbose`: **118 tests passed across 6 files**.
+- `npm.cmd run lint`: **passed**.
+- `npm.cmd run build`: **passed**; Vite production bundle generated successfully.
+- Browser run at the local Vite server: the first run exposed the animation-loop startup exception described above. After the fix, a fresh reload started and advanced to `00:08` without a page error.
+
+## Black-box test procedures and observed results
+| ID | Steps | Expected | Actual | Verdict |
+| --- | --- | --- | --- | --- |
+| BB-IB-01 Add vehicle | Reset, click **+1** for North, inspect the map/queue, start and pause the simulation. | One North vehicle is added to both controller simulations and the run advances. | North row showed queue `1`; both comparison counts showed `1`. The replacement running capture shows `Sim time 00:01` and `Running`; no page error occurred. | **Pass after fix** |
+| BB-IB-02 Fixed Cycle | Reset, set fixed green to `10 s`, select Fixed cycle, select `10x`, run and pause. | Fixed controller reports a 10-second North -> East -> South -> West rotation with clearance. | The replacement capture shows `Green · South (C)`, `10 s left of 10 s planned`, and North/East/West red. The controller explanation displayed the A->B->C->D order. | **Pass** |
+
+Evidence files captured from the browser:
+- [Add Vehicle before/after evidence](./evidence/add-vehicle-black-box.png)
+- [Add Vehicle running evidence](./evidence/add-vehicle-running.png)
+- [Fixed Cycle evidence](./evidence/fixed-cycle-black-box.png)
+
+## Manual verification of simulation behavior
+- Vehicle movement: automated and browser checks cover entry, forward movement, and advancing simulation time.
+- Traffic transitions: automated tests cover green/yellow/all-red and only one green approach.
+- Adaptive: with traffic only on D and random arrivals paused, green is awarded to D.
+- Fixed: empty approaches still receive green in A-B-C-D order.
+
+## PR and review evidence
+- [Bug issue #16 - invalid input and animation timing](https://github.com/hamashwanii/SMARTFLOW/issues/16) tracks the defects fixed by these PRs.
+- [PR #10 - simulation validation and Ibrahim tests](https://github.com/hamashwanii/SMARTFLOW/pull/10) is open and contains the executed 118-test/browser evidence update.
+- [PR #11 - frame-delta regression hardening](https://github.com/hamashwanii/SMARTFLOW/pull/11) is open as a separate follow-up and contains the 118-test focused timing suite.
+- [Review on Muhammad/Mohammed's merged PR #5](https://github.com/hamashwanii/SMARTFLOW/pull/5#pullrequestreview-6396224916) records the fixed-cycle validation analysis.
+- [Review on PR #9](https://github.com/hamashwanii/SMARTFLOW/pull/9#pullrequestreview-6396239964) records a second genuine source review, but GitHub identifies its author as `derxaninanc-sketch`/Darkhan rather than Adam. No Adam-authored PR or non-empty Adam branch was discoverable, so an Adam review is still blocked pending the correct PR link.
+
+## Ibrahim reflection
+I was responsible for vehicle movement, signal transitions, fixed and adaptive controller testing, and regression coverage. I found that invalid durations and fractional vehicle counts could corrupt or stall the simulation. During the browser test I also reproduced a startup failure caused by an invalid animation-frame delta. I fixed these cases, added parameterized tests, and captured replacement browser evidence. The review process showed me that a passing unit suite is not enough: screenshots must prove the stated UI result, and an invalid browser timestamp must not affect later valid frames. AI assistance was used during preparation, and I retained that disclosure while relying on teammate review for independent verification.
+
+*Assistance disclosure: source changes and draft documentation were prepared with AI assistance. Review and verification by the student and team are still required.*

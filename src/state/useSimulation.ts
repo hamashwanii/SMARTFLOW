@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Simulation } from '../sim/simulation'
 import type { Approach, ControlMode, TrafficLevel } from '../sim/types'
+import { simulationFrameDelta } from './frameDelta'
 
 export type MapView = ControlMode | 'split'
 
@@ -25,9 +26,15 @@ export function useSimulation() {
     let lastUi = 0
     let raf = 0
     const loop = (now: number) => {
-      const realDt = Math.min((now - last) / 1000, 0.1)
-      last = now
-      sim.advance(realDt * speed, speed >= 5 ? 0.1 : 0.05)
+      const realDt = simulationFrameDelta(now, last)
+      // Keep the last valid clock value so one invalid browser timestamp does
+      // not poison every later frame.
+      if (Number.isFinite(now)) last = now
+      // Some browsers can deliver an initial frame with no elapsed time. Do not
+      // send a zero/invalid delta into the simulation's positive-step API.
+      if (Number.isFinite(realDt) && realDt > 0) {
+        sim.advance(realDt * speed, speed >= 5 ? 0.1 : 0.05)
+      }
       if (now - lastUi > 120) {
         lastUi = now
         bump()
