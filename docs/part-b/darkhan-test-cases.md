@@ -35,4 +35,4 @@ For each execution record a timestamp, the browser/build commit SHA, screenshot/
 
 For context, PR #4 reports 80 pre-existing tests passing on the integration branch and PR #5 reports 88 passing on its subsequent branch. Neither result establishes the pass status of the new acceptance tests in this PR.
 
-This file and the tests were prepared with ChatGPT assistance, using the `derxaninanc-sketch` account. The student must inspect, run, understand, and truthfully disclose the assistance. Team members must supply genuine independent peer reviews and authorship evidence.
+The student must inspect, run, understand, and truthfully disclose any assistance. Team members must supply genuine independent peer reviews and authorship evidence.

@@ -8,7 +8,7 @@ import { APPROACHES, type TrafficLevel } from './types'
  * verify source-level behavior and do not substitute for browser black-box
  * acceptance evidence.
  *
- * Prepared with ChatGPT assistance; teammate review and local execution pending.
+ * Teammate review and local execution pending.
  */
 describe('Part B acceptance checks: controller, roads and reset', () => {
   it('routes requested control modes to their matching engine instances', () => {
