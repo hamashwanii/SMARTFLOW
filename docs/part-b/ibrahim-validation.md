@@ -13,7 +13,7 @@ Executed locally on 17 December 2026 with Node/npm installed in the workspace. `
 - `npm.cmd test -- --reporter=verbose`: **118 tests passed across 6 files**.
 - `npm.cmd run lint`: **passed**.
 - `npm.cmd run build`: **passed**; Vite production bundle generated successfully.
-- Browser run at the local Vite server: the first run exposed the animation-loop startup exception described above. After the fix, a fresh reload started and advanced to `00:08` without a page error.
+- Browser run at the local Vite server: the first run exposed the animation-loop startup exception described above. After the fix, a fresh reload started and advanced without a page error. The replacement running capture records `Sim time 00:01` while the UI was still `Running`.
 
 ## Black-box test procedures and observed results
 | ID | Steps | Expected | Actual | Verdict |
@@ -37,7 +37,22 @@ Evidence files captured from the browser:
 - [PR #10 - simulation validation and Ibrahim tests](https://github.com/hamashwanii/SMARTFLOW/pull/10) is open and contains the executed 118-test/browser evidence update.
 - [PR #11 - frame-delta regression hardening](https://github.com/hamashwanii/SMARTFLOW/pull/11) is open as a separate follow-up and contains the 118-test focused timing suite.
 - [Review on Muhammad/Mohammed's merged PR #5](https://github.com/hamashwanii/SMARTFLOW/pull/5#pullrequestreview-6396224916) records the fixed-cycle validation analysis.
-- [Review on PR #9](https://github.com/hamashwanii/SMARTFLOW/pull/9#pullrequestreview-6396239964) records a second genuine source review, but GitHub identifies its author as `derxaninanc-sketch`/Darkhan rather than Adam. No Adam-authored PR or non-empty Adam branch was discoverable, so an Adam review is still blocked pending the correct PR link.
+- [Review on PR #9](https://github.com/hamashwanii/SMARTFLOW/pull/9#pullrequestreview-6396239964) records a second genuine source review; GitHub identifies its author as `derxaninanc-sketch`/Darkhan rather than Adam.
+- PR #11's merge conflict was resolved in `f02c307` by retaining the named frame cap, invalid-input handling, and valid -> invalid -> valid recovery test; GitHub now reports the PR as mergeable.
+
+### Submitted peer-review record
+
+The five submitted review events used for this contribution are listed explicitly below. These records are evidence of submitted reviews, not independent approvals for Ibrahim's open PRs.
+
+| Review | Reviewer | Target | Recorded position / scope |
+| --- | --- | --- | --- |
+| [Review 6395861308](https://github.com/hamashwanii/SMARTFLOW/pull/10#pullrequestreview-6395861308) | `hamashwanii` | PR #10 | **Changes requested**: invalid animation-frame timestamp, executed documentation, black-box evidence, reflection wording, reviewer and issue follow-up. |
+| [Review 6396217985](https://github.com/hamashwanii/SMARTFLOW/pull/10#pullrequestreview-6396217985) | `hamashwanii` | PR #10 | **Commented**: requested genuine running and Fixed Cycle replacement screenshots and corrected screenshot/document alignment. |
+| [Review 6397362750](https://github.com/hamashwanii/SMARTFLOW/pull/11#pullrequestreview-6397362750) | `ahmedazad06` | PR #11 | **Commented**: requested valid -> invalid -> valid loop-level recovery coverage; addressed in the follow-up branch. |
+| [Review 6396224916](https://github.com/hamashwanii/SMARTFLOW/pull/5#pullrequestreview-6396224916) | `ibrahim-farhad-ali` | PR #5 | **Commented**: fixed-cycle validation analysis and evidence review. |
+| [Review 6396239964](https://github.com/hamashwanii/SMARTFLOW/pull/9#pullrequestreview-6396239964) | `ibrahim-farhad-ali` | PR #9 | **Commented**: source/evidence review; GitHub identifies the PR author as Darkhan, not Adam. |
+
+Adam's separate PR #14 documentation identifies Adam's own PR #8/#9 reviews as still pending, so no Adam review is claimed here. Ahmad remains the requested independent reviewer for PRs #10 and #11; approval and merge are still outstanding.
 
 ## Ibrahim reflection
 I was responsible for vehicle movement, signal transitions, fixed and adaptive controller testing, and regression coverage. I found that invalid durations and fractional vehicle counts could corrupt or stall the simulation. During the browser test I also reproduced a startup failure caused by an invalid animation-frame delta. I fixed these cases, added parameterized tests, and captured replacement browser evidence. The review process showed me that a passing unit suite is not enough: screenshots must prove the stated UI result, and an invalid browser timestamp must not affect later valid frames. AI assistance was used during preparation, and I retained that disclosure while relying on teammate review for independent verification.

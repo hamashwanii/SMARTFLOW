@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { simulationFrameDelta } from './frameDelta'
+import { MAX_FRAME_DELTA_SECONDS, simulationFrameDelta } from './frameDelta'
 
 describe('simulationFrameDelta', () => {
+  it('uses the documented default cap', () => {
+    expect(simulationFrameDelta(500, 0)).toBe(MAX_FRAME_DELTA_SECONDS)
+  })
+
   it.each([
     { now: 99, last: 100, expected: 0 },
     { now: 100, last: 100, expected: 0 },
