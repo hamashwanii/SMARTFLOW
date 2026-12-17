@@ -1,0 +1,17 @@
+> smartflow@0.0.0 test
+> vitest run --reporter=verbose
+
+Test Files  5 passed (5)
+Tests       108 passed (108)
+
+> smartflow@0.0.0 lint
+> oxlint
+
+Lint exited 0.
+
+> smartflow@0.0.0 build
+> tsc -b && vite build
+
+Vite production build completed successfully.
+
+Command note: executed with npm.cmd on Windows because PowerShell blocks npm.ps1.

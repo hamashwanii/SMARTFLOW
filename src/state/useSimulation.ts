@@ -27,7 +27,11 @@ export function useSimulation() {
     const loop = (now: number) => {
       const realDt = Math.min((now - last) / 1000, 0.1)
       last = now
-      sim.advance(realDt * speed, speed >= 5 ? 0.1 : 0.05)
+      // Some browsers can deliver an initial frame with no elapsed time. Do not
+      // send a zero/invalid delta into the simulation's positive-step API.
+      if (Number.isFinite(realDt) && realDt > 0) {
+        sim.advance(realDt * speed, speed >= 5 ? 0.1 : 0.05)
+      }
       if (now - lastUi > 120) {
         lastUi = now
         bump()
