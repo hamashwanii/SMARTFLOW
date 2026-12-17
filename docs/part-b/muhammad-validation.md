@@ -1,6 +1,6 @@
 # Muhammad Hiwa — Part B validation evidence
 
-Checked on 16 December 2026 with assistance from ChatGPT. Application: PR #5's code at `b63a054375b268115be4ebc6fde75638e2528a3a`, which includes the application integration from PR #4. A local production bundle was exercised in headless Chromium 158.0.8127.0 (1366 × 900). This is a local test of the PR code; it does not establish that the deployment or main branch contains these changes.
+Checked on 16 December 2026. Application: PR #5's code at `b63a054375b268115be4ebc6fde75638e2528a3a`, which includes the application integration from PR #4. A local production bundle was exercised in headless Chromium 158.0.8127.0 (1366 × 900). This is a local test of the PR code; it does not establish that the deployment or main branch contains these changes.
 
 ## Black-box results
 
