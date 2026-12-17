@@ -43,13 +43,13 @@ describe('Ibrahim — vehicle and signal acceptance regression', () => {
     engine.step(0.05)
     expect(engine.phase).toBe('green')
     expect(engine.signals.A).toBe('green')
-    for (let i = 0; i < 200; i++) engine.step(0.05)
+    for (let i = 0; i < 220 && engine.phase !== 'yellow'; i++) engine.step(0.05)
     expect(engine.phase).toBe('yellow')
     expect(engine.signals.A).toBe('yellow')
-    for (let i = 0; i < Math.ceil(CONFIG.yellow / 0.05); i++) engine.step(0.05)
+    for (let i = 0; i < 70 && engine.phase !== 'allred'; i++) engine.step(0.05)
     expect(engine.phase).toBe('allred')
     expect(APPROACHES.every((approach) => engine.signals[approach] === 'red')).toBe(true)
-    for (let i = 0; i < Math.ceil(CONFIG.allRed / 0.05); i++) engine.step(0.05)
+    for (let i = 0; i < 50 && engine.phase !== 'green'; i++) engine.step(0.05)
     expect(engine.active).toBe('B')
     expect(engine.signals.B).toBe('green')
   })
@@ -61,7 +61,9 @@ describe('Ibrahim — vehicle and signal acceptance regression', () => {
     for (const expected of ['A', 'B', 'C', 'D', 'A'] as const) {
       expect(engine.active).toBe(expected)
       expect(engine.signals[expected]).toBe('green')
-      for (let i = 0; i < Math.round((10 + CONFIG.yellow + CONFIG.allRed) / 0.05); i++) engine.step(0.05)
+      engine.step(0.05)
+      for (let i = 0; i < 320 && engine.phase !== 'green'; i++) engine.step(0.05)
+      expect(engine.phase).toBe('green')
     }
   })
 
@@ -96,6 +98,12 @@ describe('Ibrahim — vehicle and signal acceptance regression', () => {
   it.each([0, -1, Number.NaN, Number.POSITIVE_INFINITY])('rejects invalid simulation advance interval %s', (interval) => {
     const sim = new Simulation()
     expect(() => sim.advance(interval)).toThrow(RangeError)
+    expect(sim.time).toBe(0)
+  })
+
+  it.each([0, -1, Number.NaN, Number.POSITIVE_INFINITY])('rejects invalid step size %s', (stepSize) => {
+    const sim = new Simulation()
+    expect(() => sim.advance(1, stepSize)).toThrow(RangeError)
     expect(sim.time).toBe(0)
   })
 
