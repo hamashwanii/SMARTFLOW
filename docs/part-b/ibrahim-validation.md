@@ -4,12 +4,13 @@
 This contribution is limited to the application-developer/simulation-tester responsibilities:
 - `src/sim/simulation.ts`: guard invalid programmatic input. Invalid durations, step sizes and vehicle counts are rejected before state changes; zero cars and zero simulated time remain valid no-ops.
 - `src/state/useSimulation.ts`: fix a browser-only startup failure found during black-box testing. An initial animation frame could produce a non-positive/invalid delta and throw from `Simulation.advance`, leaving the UI at `00:00`. The animation loop now skips only that invalid frame and continues on the next frame.
+- `src/state/frameDelta.ts`: centralize the frame-delta cap and retain the last valid timestamp after invalid browser input; the recovery sequence is covered by parameterized timing tests.
 - `src/sim/ibrahim.test.ts`: automated Vitest coverage for vehicle arrival/departure, green/yellow/all-red transitions, fixed-cycle rotation, reset, adaptive selection, and parameterized invalid inputs. Geometry and controller are teammate/shared modules also covered.
 
 ## Test evidence and limitations
 Executed locally on 17 December 2026 with Node/npm installed in the workspace. `npm.cmd` was used because PowerShell blocks `npm.ps1`.
 
-- `npm.cmd test -- --reporter=verbose`: **108 tests passed across 5 files**.
+- `npm.cmd test -- --reporter=verbose`: **118 tests passed across 6 files**.
 - `npm.cmd run lint`: **passed**.
 - `npm.cmd run build`: **passed**; Vite production bundle generated successfully.
 - Browser run at the local Vite server: the first run exposed the animation-loop startup exception described above. After the fix, a fresh reload started and advanced to `00:08` without a page error.
@@ -33,8 +34,8 @@ Evidence files captured from the browser:
 
 ## PR and review evidence
 - [Bug issue #16 - invalid input and animation timing](https://github.com/hamashwanii/SMARTFLOW/issues/16) tracks the defects fixed by these PRs.
-- [PR #10 - simulation validation and Ibrahim tests](https://github.com/hamashwanii/SMARTFLOW/pull/10) is open and contains the executed 116-test/browser evidence update.
-- [PR #11 - frame-delta regression hardening](https://github.com/hamashwanii/SMARTFLOW/pull/11) is open as a separate follow-up and contains the 116-test focused timing suite.
+- [PR #10 - simulation validation and Ibrahim tests](https://github.com/hamashwanii/SMARTFLOW/pull/10) is open and contains the executed 118-test/browser evidence update.
+- [PR #11 - frame-delta regression hardening](https://github.com/hamashwanii/SMARTFLOW/pull/11) is open as a separate follow-up and contains the 118-test focused timing suite.
 - [Review on Muhammad/Mohammed's merged PR #5](https://github.com/hamashwanii/SMARTFLOW/pull/5#pullrequestreview-6396224916) records the fixed-cycle validation analysis.
 - [Review on PR #9](https://github.com/hamashwanii/SMARTFLOW/pull/9#pullrequestreview-6396239964) records a second genuine source review, but GitHub identifies its author as `derxaninanc-sketch`/Darkhan rather than Adam. No Adam-authored PR or non-empty Adam branch was discoverable, so an Adam review is still blocked pending the correct PR link.
 
