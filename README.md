@@ -42,4 +42,4 @@ The application source was imported from [smartflow-ukhh](https://github.com/ham
 
 The simulator uses generated arrivals and does not operate physical traffic equipment. Existing requirements documents use an older story numbering scheme; reconcile it with the final Part A report before claiming traceability.
 
-Preparation of this integration and its documentation was assisted by ChatGPT. Team members must review the changes, run the checks and explain the submitted work.
+Team members must review the changes, run the checks and explain the submitted work.
