@@ -46,7 +46,7 @@ The current code is a browser-only educational simulation. It has no physical tr
 
 ## Test evidence
 
-The exact combined working-tree results are recorded in `evidence/adam-checks-2026-12-17.txt`: 6 test files and 105 tests passed; lint and build passed. The density tests use parameterized category-boundary inputs; `simulation.test.ts` includes fixed-green clamp cases, an invalid-value `RangeError` case and tests for paired add/clear behavior. The engine suite also covers starvation guard, fixed rotation, empty all-red, movement, reset determinism and safety invariants. These are local checks, not CI results for pushed PR heads. Passing automated checks do not replace manual BB-03 and BB-04 runs.
+The exact combined working-tree results are recorded in `evidence/adam-checks-2026-12-17.txt`: 6 test files and 106 tests passed; lint and build passed. The isolated PR #13 path passed 5 files and 100 tests, excluding the separate `simulation.test.ts` file. The density tests use parameterized category-boundary inputs; `simulation.test.ts` includes fixed-green clamp cases, an invalid-value `RangeError` case and tests for paired add/clear behavior. The engine suite also covers starvation guard, fixed rotation, empty all-red, movement, reset determinism and safety invariants. These are local checks, not CI results for pushed PR heads. Passing automated checks do not replace manual BB-01 rerun, BB-03 and BB-04 runs.
 
 ## GitHub collaboration snapshot
 
